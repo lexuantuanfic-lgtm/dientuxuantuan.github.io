@@ -1,418 +1,352 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="vi">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="theme-color" content="#680404">
-  <title>Đếm Ngược Tết Đinh Mùi 2027</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Điện Tử Xuân Tuấn</title>
+  <link rel="stylesheet" href="/tailwind.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <style>
-    :root { --sat: env(safe-area-inset-top, 0px); --sab: env(safe-area-inset-bottom, 0px); }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0; min-height: 100dvh; overflow-x: hidden; user-select: none;
-      font-family: "Be Vietnam Pro", sans-serif; color: #fff7dc;
-      background: radial-gradient(circle at 50% 12%, #a81820 0%, #690707 48%, #330000 100%);
-    }
-    .font-serif { font-family: "Playfair Display", serif; }
-    .gold {
-      background: linear-gradient(135deg, #fff6c7 0%, #f6ca55 42%, #d59a20 82%, #ffe69a 100%);
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 2px 5px rgba(0,0,0,.35));
-    }
-    .card {
-      background: rgba(61, 2, 2, .58); border: 1px solid rgba(245,197,66,.34);
-      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-      box-shadow: 0 10px 28px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.12);
-    }
-    .gold-btn {
-      background: linear-gradient(135deg,#f6cb55,#d99b20); color:#4a0202;
-      box-shadow: 0 5px 16px rgba(212,148,28,.38), inset 0 1px 1px rgba(255,255,255,.55);
-    }
-    .gold-btn:active, .icon-btn:active { transform: scale(.96); }
-    #canvas { position: fixed; inset: 0; width:100%; height:100%; pointer-events:none; z-index:1; }
-    main { position:relative; z-index:10; max-width:430px; min-height:100dvh; margin:auto; padding:calc(var(--sat) + 12px) 16px calc(var(--sab) + 16px); display:flex; flex-direction:column; }
-    .lantern { position:fixed; top:0; z-index:0; width:42px; height:90px; pointer-events:none; transform-origin:top center; animation:sway 4.5s ease-in-out infinite; }
-    .lantern.left { left:12px; padding-top:var(--sat); }
-    .lantern.right { right:12px; padding-top:var(--sat); animation-delay:-1.8s; animation-direction:reverse; }
-    @keyframes sway { 0%,100%{transform:rotate(-4deg)} 50%{transform:rotate(4deg)} }
-    .modal-in { animation:pop .22s cubic-bezier(.16,1,.3,1) both; }
-    @keyframes pop { from{opacity:0;transform:scale(.92) translateY(8px)} to{opacity:1;transform:scale(1)} }
-    .wallpaper-preview { width:auto; max-width:min(72vw,330px); height:min(58vh,610px); object-fit:contain; border-radius:22px; box-shadow:0 16px 48px rgba(0,0,0,.5); }
-    #wallpaper-modal { overflow-y:auto; background:rgba(0,0,0,.88); }
-    #wallpaper-modal > div { width:100%; max-width:430px; }
-
-    /* CSS fallback: app remains usable when CDN resources are unavailable. */
-    .hidden{display:none!important}.flex{display:flex}.grid{display:grid}.grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}
-    .fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.inset-0{inset:0}
-    .z-50{z-index:50}.z-40{z-index:40}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.flex-col{flex-direction:column}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.text-center{text-align:center}.uppercase{text-transform:uppercase}
-    .mx-auto{margin-left:auto;margin-right:auto}.mb-1{margin-bottom:.25rem}.mb-4{margin-bottom:1rem}.mb-5{margin-bottom:1.25rem}.mb-2{margin-bottom:.5rem}.mt-1{margin-top:.25rem}.mt-2{margin-top:.5rem}.mt-3{margin-top:.75rem}.mt-4{margin-top:1rem}.my-auto{margin-top:auto;margin-bottom:auto}.my-4{margin-top:1rem;margin-bottom:1rem}.px-1{padding-left:.25rem;padding-right:.25rem}.px-2-5{padding-left:.625rem;padding-right:.625rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-3\.5{padding-left:.875rem;padding-right:.875rem}.px-4{padding-left:1rem;padding-right:1rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.py-3-5{padding-top:.875rem;padding-bottom:.875rem}.py-3\.5{padding-top:.875rem;padding-bottom:.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-3\.5{padding:.875rem}.pt-12{padding-top:3rem}.pb-8{padding-bottom:2rem}
-    .gap-1{gap:.25rem}.gap-1\.5{gap:.375rem}.gap-2{gap:.5rem}.gap-2\.5{gap:.625rem}.gap-3{gap:.75rem}.space-y-2>:not([hidden])~:not([hidden]){margin-top:.5rem}
-    .w-full{width:100%}.w-5{width:1.25rem}.h-5{height:1.25rem}.w-8{width:2rem}.h-8{height:2rem}.w-10{width:2.5rem}.h-10{height:2.5rem}.w-14{width:3.5rem}.h-14{height:3.5rem}.max-w-\[360px\]{max-width:360px}.min-w-0{min-width:0}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-    .rounded-full{border-radius:9999px}.rounded-xl{border-radius:.75rem}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}
-    .text-xs{font-size:.75rem;line-height:1rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-lg{font-size:1.125rem}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-xl{font-size:1.25rem}.text-2xl{font-size:1.5rem}.text-3xl{font-size:1.875rem;line-height:1}.text-\[42px\]{font-size:42px}.leading-tight{line-height:1.25}.leading-relaxed{line-height:1.625}.font-medium{font-weight:500}.font-semibold{font-weight:600}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.italic{font-style:italic}.tracking-wider{letter-spacing:.05em}.tracking-widest{letter-spacing:.1em}.tracking-\[\.18em\]{letter-spacing:.18em}
-    .text-amber-50{color:#fffbeb}.text-amber-100{color:#fef3c7}.text-amber-200{color:#fde68a}.text-amber-300{color:#fcd34d}.text-amber-200\/80{color:rgba(253,230,138,.8)}.text-amber-100\/85{color:rgba(254,243,199,.85)}.text-amber-200\/70{color:rgba(253,230,138,.7)}.text-amber-200\/60{color:rgba(253,230,138,.6)}.text-white{color:#fff}.text-red-950{color:#450a0a}
-    .bg-amber-400{background:#fbbf24}.bg-amber-500\/20{background:rgba(245,158,11,.20)}.bg-red-950\/60{background:rgba(69,10,10,.60)}.bg-white\/10{background:rgba(255,255,255,.10)}.bg-white\/15{background:rgba(255,255,255,.15)}.bg-black\/70{background:rgba(0,0,0,.70)}.border{border-width:1px}.border-amber-400\/40{border-color:rgba(251,191,36,.40)}.border-amber-400\/50{border-color:rgba(251,191,36,.50)}.border-white\/25{border-color:rgba(255,255,255,.25)}
-    .inline-block{display:inline-block}.inline-flex{display:inline-flex}.block{display:block}.items-start{align-items:flex-start}.text-left{text-align:left}.pointer-events-auto{pointer-events:auto}.pointer-events-none{pointer-events:none}
-    #countdown-grid>div,#new-year{overflow:hidden}#wish{transition:opacity .2s}.p-3\.5{padding:.875rem}.py-3\.5{padding-top:.875rem;padding-bottom:.875rem}
+    html { scroll-behavior: smooth }
+    body { font-family: 'Be Vietnam Pro', sans-serif }
+    .hero { background: radial-gradient(circle at 85% 20%, rgba(56,189,248,.30), transparent 28%), radial-gradient(circle at 15% 100%, rgba(249,115,22,.22), transparent 32%), #07122b }
+    .stage { background: radial-gradient(circle at 50% 45%, #fff 0, #edf3ff 72%, #dde8fa 100%) }
+    .no-scrollbar::-webkit-scrollbar { display:none }
+    .drawer { transition: transform .28s ease }
+    .toast { animation: toast-in .25s ease-out forwards }
+    @keyframes toast-in { from { opacity:0; transform:translateY(-8px) } to { opacity:1; transform:none } }
   </style>
 </head>
-<body>
-  <canvas id="canvas"></canvas>
+<body class="bg-slate-50 text-slate-800">
+  <div class="bg-[#07122b] text-white text-xs sm:text-sm">
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-2">
+      <span><i id="statusDot" class="fa-solid fa-circle mr-2 text-[8px] text-emerald-400"></i><span id="openStatus">Mở cửa 7:30 - 21:00 hằng ngày</span></span>
+      <a href="tel:0369197116" class="font-bold text-amber-300"><i class="fa-solid fa-phone mr-1.5"></i>0369 197 116</a>
+    </div>
+  </div>
 
-  <svg class="lantern left" viewBox="0 0 42 90" aria-hidden="true">
-    <line x1="21" y1="0" x2="21" y2="18" stroke="#f5c542" stroke-width="2"/>
-    <rect x="13" y="16" width="16" height="5" rx="2" fill="#f5c542"/>
-    <ellipse cx="21" cy="40" rx="18" ry="20" fill="#dc2626" stroke="#f5c542" stroke-width="1.5"/>
-    <rect x="14" y="58" width="14" height="5" rx="2" fill="#f5c542"/>
-  </svg>
-  <svg class="lantern right" viewBox="0 0 42 90" aria-hidden="true">
-    <line x1="21" y1="0" x2="21" y2="24" stroke="#f5c542" stroke-width="2"/>
-    <rect x="13" y="22" width="16" height="5" rx="2" fill="#f5c542"/>
-    <ellipse cx="21" cy="46" rx="18" ry="20" fill="#b91c1c" stroke="#f5c542" stroke-width="1.5"/>
-    <rect x="14" y="64" width="14" height="5" rx="2" fill="#f5c542"/>
-  </svg>
+  <header class="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur">
+    <div class="mx-auto flex h-[72px] max-w-7xl items-center gap-4 px-4">
+      <a href="#trang-chu" class="flex shrink-0 items-center gap-3">
+        <div class="flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-blue-600 to-blue-900 text-white shadow">
+          <i class="fa-solid fa-bolt"></i>
+        </div>
+        <div class="leading-tight">
+          <div class="text-lg font-extrabold text-blue-900 sm:text-xl">XUÂN TUẤN</div>
+          <div class="text-[10px] font-bold uppercase tracking-wider text-orange-500">Điện Tử &amp; Dịch Vụ</div>
+        </div>
+      </a>
+      <nav class="ml-auto hidden items-center gap-7 font-semibold text-slate-600 lg:flex">
+        <a class="hover:text-blue-600" href="#trang-chu">Trang chủ</a>
+        <a class="hover:text-blue-600" href="#san-pham">Sản phẩm</a>
+        <a class="hover:text-blue-600" href="#dich-vu">Dịch vụ</a>
+        <a class="hover:text-blue-600" href="#lien-he">Liên hệ</a>
+      </nav>
+      <div class="ml-auto hidden w-64 lg:block">
+        <div class="relative">
+          <input id="desktopSearch" class="w-full rounded-full border border-slate-200 bg-slate-100 py-2.5 pl-10 pr-4 text-sm outline-none focus:border-blue-500 focus:bg-white" placeholder="Tìm sản phẩm...">
+          <i class="fa-solid fa-magnifying-glass absolute left-4 top-3 text-slate-400"></i>
+        </div>
+      </div>
+      <button id="openCart" class="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-blue-50 text-blue-700" aria-label="Mở giỏ hàng">
+        <i class="fa-solid fa-cart-shopping"></i>
+        <span id="cartCount" class="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-orange-500 px-1 text-[10px] font-bold text-white">0</span>
+      </button>
+      <button id="menuButton" class="flex h-11 w-11 items-center justify-center rounded-xl bg-slate-100 lg:hidden" aria-label="Mở menu">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+    <div class="border-t border-slate-100 px-4 py-2 lg:hidden">
+      <div class="relative mx-auto max-w-7xl">
+        <input id="mobileSearch" class="w-full rounded-full border border-slate-200 bg-slate-100 py-2.5 pl-10 pr-4 text-sm outline-none" placeholder="Tìm tivi, loa, camera...">
+        <i class="fa-solid fa-magnifying-glass absolute left-4 top-3 text-slate-400"></i>
+      </div>
+    </div>
+    <nav id="mobileMenu" class="hidden border-t bg-white px-4 py-3 lg:hidden">
+      <a class="block rounded-lg px-3 py-2.5 font-semibold" href="#trang-chu">Trang chủ</a>
+      <a class="block rounded-lg px-3 py-2.5 font-semibold" href="#san-pham">Sản phẩm</a>
+      <a class="block rounded-lg px-3 py-2.5 font-semibold" href="#dich-vu">Dịch vụ</a>
+      <a class="block rounded-lg px-3 py-2.5 font-semibold" href="#lien-he">Liên hệ</a>
+    </nav>
+  </header>
 
   <main>
-    <header class="flex items-center justify-between gap-2 mb-4">
-      <div class="card inline-flex items-center gap-2 rounded-full px-3 py-2 text-xs font-medium text-amber-100">
-        <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
-        <span id="current-date">Đang tải...</span>
-      </div>
-      <div class="flex gap-2">
-        <button id="petals-btn" class="icon-btn card w-10 h-10 rounded-full text-lg" aria-label="Bật tắt hoa rơi">🌸</button>
-        <button id="sound-btn" class="icon-btn card w-10 h-10 rounded-full text-lg" aria-label="Bật tắt âm thanh">🔇</button>
-        <button id="guide-btn" class="icon-btn card w-10 h-10 rounded-full text-amber-300" aria-label="Hướng dẫn">
-          <svg class="w-5 h-5 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
-        </button>
-      </div>
-    </header>
-
-    <section class="text-center my-auto py-2">
-      <p class="text-amber-300/90 uppercase tracking-[.18em] text-xs font-semibold mb-1">Xuân An Khang • Vạn Sự Như Ý</p>
-      <h1 class="font-serif text-[42px] leading-tight font-bold gold">Tết Đinh Mùi</h1>
-      <div class="inline-block mt-2 mb-5 px-4 py-1 rounded-full border border-amber-400/40 bg-red-950/60 text-amber-200 text-xs">2027 • Mùng 1 Tết: 06/02/2027</div>
-
-      <div id="countdown-grid" class="grid grid-cols-4 gap-2.5 mb-5">
-        <div class="card rounded-2xl py-3.5"><span id="days" class="block text-3xl font-extrabold gold">00</span><span class="block mt-2 text-[10px] text-amber-200/80 uppercase">Ngày</span></div>
-        <div class="card rounded-2xl py-3.5"><span id="hours" class="block text-3xl font-extrabold gold">00</span><span class="block mt-2 text-[10px] text-amber-200/80 uppercase">Giờ</span></div>
-        <div class="card rounded-2xl py-3.5"><span id="minutes" class="block text-3xl font-extrabold gold">00</span><span class="block mt-2 text-[10px] text-amber-200/80 uppercase">Phút</span></div>
-        <div class="card rounded-2xl py-3.5"><span id="seconds" class="block text-3xl font-extrabold text-amber-300">00</span><span class="block mt-2 text-[10px] text-amber-200/80 uppercase">Giây</span></div>
-      </div>
-
-      <div id="new-year" class="hidden card rounded-2xl p-5 mb-5">
-        <p class="font-serif text-2xl gold font-bold">Chúc Mừng Năm Mới 2027!</p>
-        <p class="mt-1 text-sm text-amber-100">Năm Đinh Mùi an khang thịnh vượng, vạn sự bình an!</p>
-      </div>
-
-      <button id="firework-btn" class="gold-btn w-full py-3.5 rounded-2xl font-bold flex items-center justify-center gap-2">
-        <span>🎆</span><span>Bắn pháo hoa đón Xuân</span>
-      </button>
-      <button id="wallpaper-btn" class="card w-full py-3 rounded-2xl font-semibold text-amber-100 mt-2">
-        🖼️ Tạo hình nền điện thoại
-      </button>
-    </section>
-
-    <section class="card rounded-2xl p-4 my-4">
-      <div class="flex items-center justify-between mb-2">
-        <span class="text-xs font-semibold uppercase tracking-wider text-amber-300">🧧 Lời chúc năm mới</span>
-        <button id="wish-btn" class="text-xs px-2.5 py-1 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-200">Đổi lời chúc ↻</button>
-      </div>
-      <p id="wish" class="text-sm leading-relaxed text-amber-50 italic">“Chúc bạn và gia đình năm mới Đinh Mùi 2027 dồi dào sức khỏe, bình an, hạnh phúc và mọi điều tốt lành đều gõ cửa.”</p>
-    </section>
-
-    <section id="promo" class="card rounded-2xl p-3.5 mb-4">
-      <div class="flex items-center gap-3">
-        <div id="promo-icon" class="w-14 h-14 rounded-xl bg-amber-500/20 border border-amber-400/40 flex items-center justify-center text-3xl shrink-0">🎁</div>
-        <div class="flex-1 min-w-0">
-          <div class="flex items-center gap-1.5 mb-0.5"><span id="promo-badge" class="text-[10px] font-bold uppercase px-1.5 py-0.5 rounded bg-amber-400 text-red-950">Ưu đãi Tết • Tài trợ</span><span id="promo-brand" class="text-[11px] font-semibold text-amber-300 truncate">Điện Tử Xuân Tuấn</span></div>
-          <h3 id="promo-title" class="text-sm font-bold text-amber-100 truncate">Giỏ Quà Tết Đinh Mùi 2027</h3>
-          <p id="promo-desc" class="text-[11px] text-amber-200/80 truncate">Miễn phí giao hàng toàn quốc khi đặt trước 20 Chạp</p>
+    <section id="trang-chu" class="hero overflow-hidden text-white">
+      <div class="mx-auto grid max-w-7xl items-center gap-10 px-4 py-14 md:grid-cols-2 md:py-20">
+        <div>
+          <div class="mb-5 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-sm text-sky-200">
+            <i class="fa-solid fa-bolt text-amber-300"></i>Mua bán · Sửa chữa · Lắp đặt
+          </div>
+          <h1 class="text-4xl font-extrabold leading-tight md:text-6xl">Điện Tử Xuân Tuấn</h1>
+          <p class="mt-3 text-2xl font-bold text-transparent bg-gradient-to-r from-amber-300 to-orange-500 bg-clip-text md:text-4xl">Uy Tín, Chất Lượng, Giá Tốt</p>
+          <p class="mt-6 max-w-xl leading-relaxed text-slate-300">Chuyên mua bán, sửa chữa Tivi, điện thoại, laptop và lắp đặt camera. Tư vấn rõ tình trạng, giá bán và chế độ bảo hành.</p>
+          <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+            <a href="#san-pham" class="rounded-full bg-gradient-to-r from-orange-600 to-amber-500 px-7 py-4 text-center font-bold shadow-lg shadow-orange-950/30"><i class="fa-solid fa-bag-shopping mr-2"></i>Mua sắm ngay</a>
+            <button onclick="openRepair()" class="rounded-full border border-white/30 bg-white/10 px-7 py-4 font-bold hover:bg-white/20"><i class="fa-solid fa-screwdriver-wrench mr-2"></i>Đặt lịch sửa chữa</button>
+          </div>
+        </div>
+        <div class="mx-auto w-full max-w-lg">
+          <div class="rounded-[2rem] border-8 border-slate-800 bg-slate-950 p-2 shadow-2xl shadow-sky-500/25">
+            <div id="tvScreen" class="stage relative flex aspect-[4/3] items-center justify-center overflow-hidden rounded-[1.25rem] text-slate-900">
+              <div class="absolute inset-x-5 bottom-5 rounded-2xl bg-slate-900/90 p-5 text-center text-white shadow-xl backdrop-blur">
+                <i id="tvIcon" class="fa-solid fa-tv mb-2 text-3xl text-sky-300"></i>
+                <h2 id="tvTitle" class="text-lg font-bold">Tivi bật không lên hình?</h2>
+                <p id="tvDesc" class="mt-1 text-sm text-slate-300">Kiểm tra nguồn, bo mạch và màn hình.</p>
+              </div>
+            </div>
+          </div>
+          <div class="mt-5 grid grid-cols-4 gap-2">
+            <button class="channel rounded-2xl border border-white/20 bg-white/10 p-3 text-xs font-bold" data-icon="fa-tv" data-title="Tivi bật không lên hình?" data-desc="Kiểm tra nguồn, bo mạch và màn hình."><i class="fa-solid fa-tv mb-1 block"></i>Tivi</button>
+            <button class="channel rounded-2xl border border-white/20 bg-white/10 p-3 text-xs font-bold" data-icon="fa-mobile-screen" data-title="Điện thoại trục trặc?" data-desc="Kiểm tra, tư vấn và sửa chữa thiết bị."><i class="fa-solid fa-mobile-screen mb-1 block"></i>Điện thoại</button>
+            <button class="channel rounded-2xl border border-white/20 bg-white/10 p-3 text-xs font-bold" data-icon="fa-laptop" data-title="Laptop chạy chậm?" data-desc="Bảo trì, nâng cấp và sửa lỗi phần cứng."><i class="fa-solid fa-laptop mb-1 block"></i>Laptop</button>
+            <button class="channel rounded-2xl border border-white/20 bg-white/10 p-3 text-xs font-bold" data-icon="fa-video" data-title="An tâm từ xa" data-desc="Lắp đặt camera và hướng dẫn sử dụng."><i class="fa-solid fa-video mb-1 block"></i>Camera</button>
+          </div>
         </div>
       </div>
-      <div class="flex items-center gap-2 mt-3">
-        <a id="promo-cta" href="https://zalo.me/0369197116" target="_blank" rel="noopener" class="gold-btn flex-1 py-2 rounded-xl font-bold text-xs text-center"><span id="promo-cta-text">Nhắn Zalo tư vấn ngay</span></a>
-        <a id="promo-phone" href="tel:0369197116" class="px-3 py-2 rounded-xl bg-amber-500/20 border border-amber-400/40 text-amber-200 font-semibold text-xs">📞 <span id="phone-text">0369 197 116</span></a>
-        <button id="promo-hide" class="px-2.5 py-2 rounded-xl bg-white/10 text-amber-200/80 text-xs">Ẩn</button>
+    </section>
+
+    <section id="san-pham" class="bg-white py-14 md:py-20">
+      <div class="mx-auto max-w-7xl px-4">
+        <div class="mb-8">
+          <p class="text-sm font-bold uppercase tracking-wider text-blue-600">Cửa hàng trực tuyến</p>
+          <h2 class="mt-1 text-3xl font-extrabold">Sản phẩm nổi bật</h2>
+        </div>
+        <div id="filters" class="no-scrollbar mb-8 flex gap-2 overflow-x-auto pb-2">
+          <button data-category="all" class="cat active shrink-0 rounded-full bg-blue-600 px-5 py-2.5 text-sm font-bold text-white">Tất cả</button>
+          <button data-category="tv-audio" class="cat shrink-0 rounded-full border border-slate-200 bg-white px-5 py-2.5 text-sm font-bold">Tivi &amp; Âm thanh</button>
+          <button data-category="accessories" class="cat shrink-0 rounded-full border border-slate-200 bg-white px-5 py-2.5 text-sm font-bold">Phụ kiện</button>
+          <button data-category="smart" class="cat shrink-0 rounded-full border border-slate-200 bg-white px-5 py-2.5 text-sm font-bold">Thiết bị thông minh</button>
+        </div>
+        <div id="productGrid" class="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4 md:gap-6"></div>
+        <div id="emptyState" class="hidden rounded-3xl border border-slate-200 py-16 text-center">
+          <i class="fa-solid fa-magnifying-glass text-3xl text-slate-300"></i>
+          <h3 class="mt-3 font-bold">Không tìm thấy sản phẩm phù hợp</h3>
+        </div>
       </div>
     </section>
 
-    <section class="space-y-2 mb-1">
-      <h2 class="text-xs uppercase tracking-widest text-amber-300/80 font-semibold px-1">Các mốc quan trọng</h2>
-      <div class="card rounded-xl px-3.5 py-2.5 flex justify-between"><div><div class="text-sm font-semibold">Ông Công Ông Táo</div><div class="text-[11px] text-amber-200/70">23 tháng Chạp • 30/01/2027</div></div><div id="sub-tao" class="text-sm font-bold gold">-- ngày</div></div>
-      <div class="card rounded-xl px-3.5 py-2.5 flex justify-between"><div><div class="text-sm font-semibold">Đêm Giao Thừa (29 Tết)</div><div class="text-[11px] text-amber-200/70">Chiều tối • 05/02/2027</div></div><div id="sub-giao" class="text-sm font-bold gold">-- ngày</div></div>
-      <div class="card rounded-xl px-3.5 py-2.5 flex justify-between"><div><div class="text-sm font-semibold">Mùng 1 Tết Đinh Mùi</div><div class="text-[11px] text-amber-200/70">00:00:00 • 06/02/2027</div></div><div id="sub-tet" class="text-sm font-bold gold">-- ngày</div></div>
+    <section id="dich-vu" class="hero py-14 text-white md:py-20">
+      <div class="mx-auto max-w-7xl px-4">
+        <div class="mx-auto mb-10 max-w-2xl text-center">
+          <p class="text-sm font-bold uppercase tracking-wider text-amber-300">Dịch vụ tận tâm</p>
+          <h2 class="mt-2 text-3xl font-extrabold">Sửa chữa &amp; Lắp đặt</h2>
+        </div>
+        <div class="grid gap-5 md:grid-cols-3">
+          <article class="rounded-3xl border border-white/10 bg-white/5 p-6">
+            <div class="mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-sky-500 text-2xl"><i class="fa-solid fa-tv"></i></div>
+            <h3 class="text-xl font-bold">Sửa chữa Tivi</h3>
+            <p class="mt-2 mb-6 text-sm leading-relaxed text-slate-300">Mất nguồn, có tiếng không hình, lỗi bo mạch và các sự cố màn hình.</p>
+            <button onclick="openRepair('Sửa chữa Tivi')" class="w-full rounded-full bg-white py-3 font-bold text-slate-900">Đăng ký dịch vụ</button>
+          </article>
+          <article class="rounded-3xl border border-white/10 bg-white/5 p-6">
+            <div class="mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-orange-500 text-2xl"><i class="fa-solid fa-laptop"></i></div>
+            <h3 class="text-xl font-bold">Điện thoại &amp; Laptop</h3>
+            <p class="mt-2 mb-6 text-sm leading-relaxed text-slate-300">Kiểm tra, tư vấn và sửa chữa theo tình trạng thực tế.</p>
+            <button onclick="openRepair('Sửa chữa điện thoại & laptop')" class="w-full rounded-full bg-white py-3 font-bold text-slate-900">Đăng ký dịch vụ</button>
+          </article>
+          <article class="rounded-3xl border border-white/10 bg-white/5 p-6">
+            <div class="mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-500 text-2xl"><i class="fa-solid fa-video"></i></div>
+            <h3 class="text-xl font-bold">Lắp đặt camera</h3>
+            <p class="mt-2 mb-6 text-sm leading-relaxed text-slate-300">Tư vấn vị trí, lắp đặt và hướng dẫn sử dụng hệ thống an ninh.</p>
+            <button onclick="openRepair('Lắp đặt camera')" class="w-full rounded-full bg-white py-3 font-bold text-slate-900">Đăng ký dịch vụ</button>
+          </article>
+        </div>
+      </div>
     </section>
-    <footer class="text-center mt-4 text-[11px] text-amber-200/60"><div>Điện Tử Xuân Tuấn • Hotline: 0369 197 116</div><div>Múi giờ Việt Nam (GMT+7)</div></footer>
+
+    <section class="bg-orange-500 text-white">
+      <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-5 px-4 py-8 text-center md:flex-row md:text-left">
+        <div><h2 class="text-2xl font-extrabold">Thiết bị đang gặp sự cố?</h2><p class="mt-1">Gọi <strong>0369 197 116</strong> để được tư vấn trước.</p></div>
+        <div class="flex gap-3">
+          <a href="tel:0369197116" class="rounded-full bg-white px-6 py-3 font-bold text-orange-700"><i class="fa-solid fa-phone mr-2"></i>Gọi ngay</a>
+          <a href="https://zalo.me/0369197116" target="_blank" class="rounded-full bg-[#07122b] px-6 py-3 font-bold"><i class="fa-solid fa-comment-dots mr-2"></i>Zalo</a>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <div id="guide-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/70">
-    <div class="modal-in card w-full max-w-[360px] rounded-3xl p-5">
-      <div class="flex items-center justify-between mb-3"><h3 class="font-serif text-xl gold">Lưu ra Màn hình chính</h3><button id="guide-close" class="w-8 h-8 rounded-full bg-white/10">✕</button></div>
-      <p class="text-xs text-amber-100/85 mb-4">Trên iPhone, mở trang trong Safari:</p>
-      <ol class="space-y-3 text-sm mb-5">
-        <li><b>1.</b> Bấm biểu tượng Chia sẻ ở thanh dưới.</li>
-        <li><b>2.</b> Chọn “Thêm vào Màn hình chính”.</li>
-        <li><b>3.</b> Bấm “Thêm” ở góc trên bên phải.</li>
-      </ol>
-      <button id="guide-ok" class="gold-btn w-full py-2.5 rounded-xl font-bold text-sm">Đã hiểu</button>
+  <footer id="lien-he" class="bg-[#07122b] pb-24 text-slate-300 sm:pb-8">
+    <div class="mx-auto grid max-w-7xl gap-8 px-4 py-12 md:grid-cols-3">
+      <div><div class="mb-4 text-xl font-extrabold text-white">XUÂN TUẤN</div><p class="text-sm">Chuyên mua bán, sửa chữa thiết bị điện tử và lắp đặt camera tại Hợp Tiến, Mậu Lâm, Thanh Hóa.</p></div>
+      <div><h3 class="mb-4 font-bold text-white">Liên hệ</h3><p class="mb-2 text-sm"><i class="fa-solid fa-location-dot mr-2 text-orange-400"></i>Hợp Tiến, Mậu Lâm, Thanh Hóa</p><a class="text-sm" href="tel:0369197116"><i class="fa-solid fa-phone mr-2 text-orange-400"></i>0369 197 116</a></div>
+      <div><h3 class="mb-4 font-bold text-white">Giờ mở cửa</h3><p class="text-sm"><i class="fa-solid fa-clock mr-2 text-orange-400"></i><strong class="text-white">7:30 - 21:00</strong> hằng ngày</p></div>
     </div>
-  </div>
+    <div class="border-t border-slate-800 py-5 text-center text-xs text-slate-500">© 2026 Điện Tử Xuân Tuấn</div>
+  </footer>
 
-  <div id="wallpaper-modal" class="fixed inset-0 z-50 hidden flex-col items-center justify-center p-4 bg-black/85">
-    <div class="w-full max-w-[430px] flex flex-col items-center gap-3">
-      <div class="w-full flex items-center justify-between">
-        <div>
-          <h2 class="font-serif text-xl gold font-bold">Hình nền Tết 2027</h2>
-          <p class="text-xs text-amber-200/80 mt-1">Ảnh tĩnh • số đếm ngược được chụp tại thời điểm tạo</p>
-        </div>
-        <button id="wallpaper-close" class="w-10 h-10 rounded-full bg-white/10 text-white" aria-label="Đóng">✕</button>
+  <nav class="fixed inset-x-0 bottom-0 z-30 grid grid-cols-3 gap-2 border-t bg-white p-2 text-sm font-bold sm:hidden">
+    <a href="tel:0369197116" class="rounded-full bg-orange-600 py-3 text-center text-white"><i class="fa-solid fa-phone mr-1"></i>Gọi</a>
+    <a href="https://zalo.me/0369197116" class="rounded-full bg-blue-600 py-3 text-center text-white"><i class="fa-solid fa-comment-dots mr-1"></i>Zalo</a>
+    <button onclick="openRepair()" class="rounded-full bg-[#07122b] py-3 text-white"><i class="fa-solid fa-calendar-check mr-1"></i>Đặt lịch</button>
+  </nav>
+
+  <div id="cartOverlay" class="fixed inset-0 z-50 hidden bg-slate-900/50">
+    <aside id="cartDrawer" class="drawer absolute right-0 flex h-full w-full max-w-md translate-x-full flex-col bg-white shadow-2xl">
+      <div class="flex items-center justify-between border-b px-5 py-4">
+        <h2 class="font-extrabold"><i class="fa-solid fa-cart-shopping mr-2 text-blue-600"></i>Giỏ hàng của bạn</h2>
+        <button id="closeCart" class="flex h-9 w-9 items-center justify-center rounded-full bg-slate-100"><i class="fa-solid fa-xmark"></i></button>
       </div>
-      <img id="wallpaper-preview" class="wallpaper-preview" alt="Xem trước hình nền Tết Đinh Mùi 2027">
-      <p class="text-center text-xs text-amber-100/85">iPhone: chạm Chia sẻ rồi chọn “Lưu hình ảnh”, sau đó đặt làm hình nền.</p>
-      <button id="wallpaper-save" class="gold-btn w-full py-3 rounded-xl font-bold">Chia sẻ / lưu ảnh</button>
+      <div id="cartItems" class="flex-1 space-y-3 overflow-y-auto p-4"></div>
+      <div id="cartFooter" class="hidden border-t bg-slate-50 p-5">
+        <div class="mb-4 flex justify-between"><span>Tổng thanh toán</span><strong id="cartTotal" class="text-xl text-orange-600">0₫</strong></div>
+        <form id="checkoutForm" class="space-y-3">
+          <input id="custName" required class="w-full rounded-xl border px-4 py-3 text-sm" placeholder="Họ và tên *">
+          <input id="custPhone" required class="w-full rounded-xl border px-4 py-3 text-sm" placeholder="Số điện thoại *">
+          <input id="custAddress" required class="w-full rounded-xl border px-4 py-3 text-sm" placeholder="Địa chỉ giao hàng *">
+          <button class="w-full rounded-xl bg-orange-500 py-3.5 font-bold text-white" type="submit">Đặt hàng ngay</button>
+        </form>
+      </div>
+    </aside>
+  </div>
+
+  <div id="repairModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 p-4">
+    <div class="max-h-[92vh] w-full max-w-lg overflow-y-auto rounded-3xl bg-white shadow-2xl">
+      <div class="flex items-center justify-between rounded-t-3xl bg-blue-700 px-6 py-5 text-white">
+        <div><h3 class="text-xl font-bold">Đặt lịch sửa chữa</h3><p class="mt-1 text-xs text-blue-100">Chúng tôi sẽ liên hệ để xác nhận</p></div>
+        <button onclick="closeRepair()" class="flex h-9 w-9 items-center justify-center rounded-full bg-white/15"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form id="repairForm" class="space-y-4 p-6">
+        <select id="repairService" class="w-full rounded-xl border bg-slate-50 px-4 py-3 text-sm">
+          <option>Sửa chữa Tivi</option><option>Sửa chữa điện thoại & laptop</option><option>Lắp đặt camera</option><option>Tư vấn & Báo giá</option>
+        </select>
+        <input id="repairName" required class="w-full rounded-xl border bg-slate-50 px-4 py-3 text-sm" placeholder="Họ và tên *">
+        <input id="repairPhone" required class="w-full rounded-xl border bg-slate-50 px-4 py-3 text-sm" placeholder="Số điện thoại *">
+        <input id="repairAddress" required class="w-full rounded-xl border bg-slate-50 px-4 py-3 text-sm" placeholder="Địa chỉ *">
+        <textarea id="repairNote" class="w-full rounded-xl border bg-slate-50 px-4 py-3 text-sm" rows="3" placeholder="Mô tả tình trạng thiết bị"></textarea>
+        <button type="submit" class="w-full rounded-xl bg-orange-500 py-3.5 font-bold text-white">Gửi yêu cầu đặt lịch</button>
+      </form>
     </div>
   </div>
 
-  <div id="fw-overlay" class="fixed inset-0 z-40 hidden flex-col justify-between pointer-events-none">
-    <div class="absolute inset-0 bg-black/45 backdrop-blur-[1px] -z-10 pointer-events-none"></div>
-    <div class="text-center pt-12 px-4"><span class="inline-block px-4 py-1.5 rounded-full card text-xs text-amber-200">Chạm vào màn hình để bắn pháo hoa ✨</span></div>
-    <div class="pb-8 px-4 flex items-center justify-center gap-2.5 pointer-events-auto">
-      <button id="fw-auto" class="px-4 py-2.5 rounded-full card text-xs font-semibold text-amber-200">🔄 Tự động: BẬT</button>
-      <button id="fw-boom" class="gold-btn px-5 py-2.5 rounded-full text-xs font-bold">🎆 Bắn chùm lớn</button>
-      <button id="fw-close" class="px-4 py-2.5 rounded-full bg-white/15 border border-white/25 text-white text-xs font-semibold">Đóng ✕</button>
-    </div>
-  </div>
+  <div id="toastContainer" class="pointer-events-none fixed left-1/2 top-20 z-[60] w-[90%] max-w-md -translate-x-1/2 space-y-2"></div>
 
   <script>
-    const TARGET_TET = new Date("2027-02-06T00:00:00+07:00").getTime();
-    const TARGET_TAO = new Date("2027-01-30T00:00:00+07:00").getTime();
-    const TARGET_GIAOTHUA = new Date("2027-02-05T00:00:00+07:00").getTime();
-    const PROMO = {
-      enabled: true, brandName: "Điện Tử Xuân Tuấn", phoneDisplay: "0369 197 116", phoneTel:"0369197116",
-      icon:"🎁", badge:"Ưu đãi Tết • Tài trợ", title:"Giỏ Quà Tết Đinh Mùi 2027",
-      desc:"Miễn phí giao hàng toàn quốc khi đặt trước 20 Chạp",
-      ctaText:"Nhắn Zalo tư vấn ngay", ctaUrl:"https://zalo.me/0369197116"
-    };
-    const wishes = [
-      "Chúc bạn và gia đình năm mới Đinh Mùi 2027 dồi dào sức khỏe, bình an, hạnh phúc và mọi điều tốt lành đều gõ cửa.",
-      "Năm mới mong gia đình luôn mạnh khỏe, công việc thuận buồm xuôi gió và tối về có bữa cơm ấm áp.",
-      "Chúc năm 2027 tiền vào như nước sông Đà, tiền ra nhỏ giọt như cà phê phin.",
-      "Xuân về mang theo bao hy vọng mới. Chúc bạn thành công và luôn giữ được sự bình yên.",
-      "Chúc ông bà cha mẹ sống lâu trăm tuổi, con cháu hiếu thảo, cả nhà sum vầy."
+    const products = [
+      {id:1,name:"Smart Tivi 4K 55 inch Ultra HD",category:"tv-audio",label:"Tivi",price:5500000,oldPrice:null,badge:"Giá tốt",icon:"fa-tv",bg:"from-blue-500 to-indigo-600",desc:"Màn hình tràn viền, hỗ trợ giọng nói tiếng Việt."},
+      {id:2,name:"Loa Kéo Karaoke Bass 40",category:"tv-audio",label:"Âm thanh",price:3450000,oldPrice:3900000,badge:"Bán chạy",icon:"fa-volume-high",bg:"from-orange-500 to-red-500",desc:"Kèm 2 micro, pin dùng 6-8 tiếng."},
+      {id:3,name:"Camera Wi-Fi Xoay 360°",category:"smart",label:"Thiết bị thông minh",price:590000,oldPrice:750000,badge:"Bán chạy",icon:"fa-video",bg:"from-purple-500 to-indigo-600",desc:"Đàm thoại 2 chiều, xem ban đêm có màu."},
+      {id:4,name:"Ổ Cắm Thông Minh Chống Giật",category:"accessories",label:"Phụ kiện",price:220000,oldPrice:280000,badge:"Giảm 21%",icon:"fa-plug",bg:"from-slate-600 to-slate-800",desc:"Tích hợp cổng sạc USB, tự ngắt quá tải."},
+      {id:5,name:"Bộ Phát Wi-Fi 6 Hai Băng Tần",category:"smart",label:"Thiết bị thông minh",price:790000,oldPrice:null,badge:"Chính hãng",icon:"fa-wifi",bg:"from-sky-500 to-blue-700",desc:"Phủ sóng rộng, kết nối ổn định nhiều thiết bị."},
+      {id:6,name:"Cáp HDMI 2.1 Dài 3 Mét",category:"accessories",label:"Phụ kiện",price:165000,oldPrice:210000,badge:"Giá tốt",icon:"fa-ethernet",bg:"from-amber-500 to-orange-600",desc:"Bọc dù chống đứt, truyền 4K/8K ổn định."}
     ];
-    let wishIndex=0, petalsEnabled=true, soundEnabled=false, fwMode=false, autoFw=true, autoTimer=null;
-    let synth=null, noise=null;
+    let category = "all", search = "", cart = [];
+    const money = n => n.toLocaleString("vi-VN") + "₫";
 
-    function pad(n){ return String(Math.max(0,Math.floor(n))).padStart(2,"0"); }
-    function subText(target, now){
-      const diff=target-now;
-      if(diff<=0)return "Đã đến!";
-      const days=Math.floor(diff/86400000), hours=Math.floor(diff%86400000/3600000);
-      return days===0 ? `Còn ${hours} giờ` : `Còn ${days} ngày`;
-    }
-    function updateCountdown(){
-      const now=Date.now(), diff=TARGET_TET-now;
-      if(diff<=0){ document.getElementById("countdown-grid").classList.add("hidden"); document.getElementById("new-year").classList.remove("hidden"); }
-      else{
-        document.getElementById("days").textContent=pad(diff/86400000);
-        document.getElementById("hours").textContent=pad(diff%86400000/3600000);
-        document.getElementById("minutes").textContent=pad(diff%3600000/60000);
-        document.getElementById("seconds").textContent=pad(diff%60000/1000);
-      }
-      document.getElementById("sub-tao").textContent=subText(TARGET_TAO,now);
-      document.getElementById("sub-giao").textContent=subText(TARGET_GIAOTHUA,now);
-      document.getElementById("sub-tet").textContent=subText(TARGET_TET,now);
-    }
-    function updateDate(){
-      try { document.getElementById("current-date").textContent=new Intl.DateTimeFormat("vi-VN",{weekday:"short",day:"2-digit",month:"2-digit",year:"numeric",timeZone:"Asia/Ho_Chi_Minh"}).format(new Date()); }
-      catch { document.getElementById("current-date").textContent=new Date().toLocaleDateString("vi-VN"); }
-    }
-    function applyPromo(){
-      const el=document.getElementById("promo");
-      if(!PROMO.enabled){el.classList.add("hidden");return;}
-      document.getElementById("promo-icon").textContent=PROMO.icon;
-      document.getElementById("promo-badge").textContent=PROMO.badge;
-      document.getElementById("promo-brand").textContent=PROMO.brandName;
-      document.getElementById("promo-title").textContent=PROMO.title;
-      document.getElementById("promo-desc").textContent=PROMO.desc;
-      document.getElementById("promo-cta-text").textContent=PROMO.ctaText;
-      document.getElementById("promo-cta").href=PROMO.ctaUrl;
-      document.getElementById("phone-text").textContent=PROMO.phoneDisplay;
-      document.getElementById("promo-phone").href=`tel:${PROMO.phoneTel}`;
-    }
-    async function initAudio(){
-      if(!window.Tone)return;
-      await Tone.start();
-      synth ||= new Tone.PolySynth(Tone.Synth,{oscillator:{type:"triangle"},envelope:{attack:.02,decay:.3,sustain:.1,release:.8}}).toDestination();
-      noise ||= new Tone.NoiseSynth({noise:{type:"pink"},envelope:{attack:.005,decay:.35,sustain:0}}).toDestination();
-    }
-    function fireworkSound(){
-      if(!soundEnabled||!synth||!noise)return;
-      noise.triggerAttackRelease("8n");
-      synth.triggerAttackRelease(["C5","E5","G5","B5","D6"][Math.floor(Math.random()*5)],"8n");
+    function renderProducts() {
+      const filtered = products.filter(p =>
+        (category === "all" || p.category === category) &&
+        (!search || (p.name + " " + p.desc + " " + p.label).toLowerCase().includes(search))
+      );
+      document.getElementById("emptyState").classList.toggle("hidden", filtered.length > 0);
+      document.getElementById("productGrid").innerHTML = filtered.map(p => `
+        <article class="flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white transition hover:-translate-y-1 hover:border-blue-400 hover:shadow-xl md:rounded-3xl">
+          <div class="stage relative flex h-36 items-center justify-center md:h-52">
+            <span class="absolute left-2 top-2 rounded-full bg-orange-500 px-2 py-1 text-[10px] font-bold text-white md:left-3 md:top-3 md:text-xs">${p.badge}</span>
+            <div class="flex h-20 w-20 items-center justify-center rounded-3xl bg-gradient-to-br ${p.bg} text-3xl text-white shadow-xl md:h-28 md:w-28 md:text-5xl"><i class="fa-solid ${p.icon}"></i></div>
+          </div>
+          <div class="flex flex-1 flex-col p-3 md:p-5">
+            <span class="text-[10px] font-bold uppercase text-blue-600 md:text-xs">${p.label}</span>
+            <h3 class="mt-1 text-sm font-bold leading-snug md:text-base">${p.name}</h3>
+            <p class="mt-2 hidden text-sm text-slate-500 md:block">${p.desc}</p>
+            <div class="mt-auto pt-3"><strong class="text-lg text-orange-600 md:text-2xl">${money(p.price)}</strong><div class="h-5 text-xs text-slate-400 line-through">${p.oldPrice ? money(p.oldPrice) : ""}</div></div>
+            <button onclick="addToCart(${p.id})" class="mt-2 rounded-full bg-[#07122b] py-2.5 text-xs font-bold text-white hover:bg-orange-600 md:py-3 md:text-sm"><i class="fa-solid fa-cart-plus mr-1"></i>Thêm vào giỏ</button>
+          </div>
+        </article>`).join("");
     }
 
-    const canvas=document.getElementById("canvas"), ctx=canvas.getContext("2d");
-    let cw=0,ch=0,petals=[],fireworks=[];
-    function resize(){
-      const dpr=Math.min(window.devicePixelRatio||1,2); cw=innerWidth; ch=innerHeight;
-      canvas.width=cw*dpr; canvas.height=ch*dpr; canvas.style.width=cw+"px"; canvas.style.height=ch+"px";
-      ctx.setTransform(dpr,0,0,dpr,0,0);
+    document.querySelectorAll(".cat").forEach(btn => btn.addEventListener("click", () => {
+      document.querySelectorAll(".cat").forEach(b => b.className = "cat shrink-0 rounded-full border border-slate-200 bg-white px-5 py-2.5 text-sm font-bold");
+      btn.className = "cat active shrink-0 rounded-full bg-blue-600 px-5 py-2.5 text-sm font-bold text-white";
+      category = btn.dataset.category;
+      renderProducts();
+    }));
+    function syncSearch(e) { search = e.target.value.trim().toLowerCase(); document.getElementById("desktopSearch").value = e.target.value; document.getElementById("mobileSearch").value = e.target.value; renderProducts(); }
+    document.getElementById("desktopSearch").addEventListener("input", syncSearch);
+    document.getElementById("mobileSearch").addEventListener("input", syncSearch);
+
+    function addToCart(id) {
+      const item = cart.find(x => x.id === id);
+      if (item) item.qty++; else cart.push({...products.find(p => p.id === id), qty:1});
+      renderCart(); toast("Đã thêm sản phẩm vào giỏ hàng");
     }
-    function createPetals(){petals=[];for(let i=0;i<26;i++)petals.push({x:Math.random()*cw,y:Math.random()*ch,r:3.5+Math.random()*4.5,vy:.6+Math.random()*1.1,vx:-.4+Math.random()*.8,a:Math.random()*6.28,spin:(Math.random()-.5)*.03,color:Math.random()>.45?"rgba(255,215,64,.78)":"rgba(255,168,184,.78)"})}
-    function burst(x,y){
-      const colors=["#ffd700","#ff6b6b","#fff3b0","#ff9f1c","#ff85a1"], color=colors[Math.floor(Math.random()*colors.length)];
-      for(let i=0;i<34;i++){const angle=Math.PI*2*i/34+(Math.random()-.5)*.2,v=2+Math.random()*4.2;fireworks.push({x,y,vx:Math.cos(angle)*v,vy:Math.sin(angle)*v,alpha:1,decay:.015+Math.random()*.012,r:2+Math.random()*2,color})}
-      fireworkSound();
+    function changeQty(id, delta) {
+      const item = cart.find(x => x.id === id); if (!item) return;
+      item.qty += delta; if (item.qty <= 0) cart = cart.filter(x => x.id !== id);
+      renderCart();
     }
-    function animate(){
-      ctx.clearRect(0,0,cw,ch);
-      if(petalsEnabled)for(const p of petals){
-        p.y+=p.vy;p.x+=p.vx+Math.sin(p.a)*.35;p.a+=p.spin;
-        if(p.y>ch+15){p.y=-10;p.x=Math.random()*cw}
-        ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.a);ctx.fillStyle=p.color;ctx.beginPath();ctx.ellipse(0,0,p.r,p.r*.6,0,0,Math.PI*2);ctx.fill();ctx.restore();
-      }
-      for(let i=fireworks.length-1;i>=0;i--){
-        const f=fireworks[i];f.x+=f.vx;f.y+=f.vy;f.vy+=.06;f.vx*=.98;f.alpha-=f.decay;
-        if(f.alpha<=0){fireworks.splice(i,1);continue}
-        ctx.save();ctx.globalAlpha=f.alpha;ctx.fillStyle=f.color;ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,Math.PI*2);ctx.fill();ctx.restore();
-      }
-      requestAnimationFrame(animate);
-    }
-    function salvo(){burst(cw*.25,ch*(.18+Math.random()*.22));setTimeout(()=>burst(cw*.75,ch*(.16+Math.random()*.24)),180);setTimeout(()=>burst(cw*.5,ch*(.14+Math.random()*.18)),360)}
-    function stopAuto(){if(autoTimer){clearInterval(autoTimer);autoTimer=null}}
-    function startAuto(){stopAuto();autoTimer=setInterval(()=>{if(fwMode&&autoFw)burst(cw*(.15+Math.random()*.7),ch*(.15+Math.random()*.45))},950)}
-
-    document.getElementById("wish-btn").onclick=()=>{const el=document.getElementById("wish");el.style.opacity="0";setTimeout(()=>{wishIndex=(wishIndex+1)%wishes.length;el.textContent=`“${wishes[wishIndex]}”`;el.style.opacity="1"},220)};
-    document.getElementById("petals-btn").onclick=()=>{petalsEnabled=!petalsEnabled;document.getElementById("petals-btn").textContent=petalsEnabled?"🌸":"🚫"};
-    document.getElementById("sound-btn").onclick=async()=>{soundEnabled=!soundEnabled;document.getElementById("sound-btn").textContent=soundEnabled?"🔊":"🔇";if(soundEnabled){await initAudio();fireworkSound()}};
-    document.getElementById("promo-hide").onclick=()=>document.getElementById("promo").classList.add("hidden");
-
-    const wallpaperModal=document.getElementById("wallpaper-modal");
-    const wallpaperCanvas=document.createElement("canvas");
-    const wallpaperPreview=document.getElementById("wallpaper-preview");
-    let wallpaperBlob=null;
-    function drawWallpaper(){
-      const width=1284,height=2778,ctx=wallpaperCanvas.getContext("2d");
-      wallpaperCanvas.width=width;wallpaperCanvas.height=height;
-      function roundedRect(x,y,w,h,r){
-        ctx.beginPath();ctx.moveTo(x+r,y);ctx.lineTo(x+w-r,y);ctx.quadraticCurveTo(x+w,y,x+w,y+r);
-        ctx.lineTo(x+w,y+h-r);ctx.quadraticCurveTo(x+w,y+h,x+w-r,y+h);ctx.lineTo(x+r,y+h);
-        ctx.quadraticCurveTo(x,y+h,x,y+h-r);ctx.lineTo(x,y+r);ctx.quadraticCurveTo(x,y,x+r,y);ctx.closePath();
-      }
-      const bg=ctx.createLinearGradient(0,0,width,height);
-      bg.addColorStop(0,"#a81720");bg.addColorStop(.48,"#6a0708");bg.addColorStop(1,"#280204");
-      ctx.fillStyle=bg;ctx.fillRect(0,0,width,height);
-      const glow=ctx.createRadialGradient(width*.5,height*.46,20,width*.5,height*.46,width*.7);
-      glow.addColorStop(0,"rgba(245,185,55,.18)");glow.addColorStop(1,"rgba(245,185,55,0)");
-      ctx.fillStyle=glow;ctx.fillRect(0,0,width,height);
-
-      ctx.strokeStyle="rgba(246,203,85,.55)";ctx.lineWidth=3;
-      roundedRect(54,58,width-108,height-116,40);ctx.stroke();
-      ctx.strokeStyle="rgba(246,203,85,.18)";ctx.lineWidth=1.5;
-      roundedRect(72,76,width-144,height-152,32);ctx.stroke();
-
-      function lantern(x,y,scale){
-        ctx.save();ctx.translate(x,y);ctx.scale(scale,scale);
-        ctx.strokeStyle="#f5c542";ctx.fillStyle="#b9121b";ctx.lineWidth=5;
-        ctx.beginPath();ctx.moveTo(0,-120);ctx.lineTo(0,-75);ctx.stroke();
-        ctx.fillStyle="#f5c542";ctx.fillRect(-23,-78,46,13);
-        ctx.fillStyle="#b9121b";ctx.beginPath();ctx.ellipse(0,-5,54,67,0,0,Math.PI*2);ctx.fill();
-        ctx.strokeStyle="#f5c542";ctx.lineWidth=4;ctx.stroke();
-        ctx.beginPath();ctx.ellipse(0,-5,28,67,0,0,Math.PI*2);ctx.stroke();
-        ctx.fillStyle="#f5c542";ctx.fillRect(-24,58,48,13);
-        ctx.lineWidth=3;for(let i=-2;i<=2;i++){ctx.beginPath();ctx.moveTo(i*10,72);ctx.lineTo(i*12,116+Math.abs(i)*4);ctx.stroke()}
-        ctx.restore();
-      }
-      lantern(170,230,.78);lantern(width-170,270,.66);
-
-      function blossom(cx,cy,r,color){
-        ctx.save();ctx.translate(cx,cy);ctx.fillStyle=color;
-        for(let i=0;i<5;i++){ctx.rotate(Math.PI*2/5);ctx.beginPath();ctx.ellipse(0,-r*.55,r*.24,r*.5,0,0,Math.PI*2);ctx.fill()}
-        ctx.fillStyle="#ffe28a";ctx.beginPath();ctx.arc(0,0,r*.15,0,Math.PI*2);ctx.fill();ctx.restore();
-      }
-      [[155,820,46,"rgba(255,199,96,.75)"],[1120,760,35,"rgba(255,177,190,.72)"],[105,1950,32,"rgba(255,177,190,.62)"],[1150,2140,48,"rgba(255,211,104,.64)"],[235,2370,23,"rgba(255,205,100,.7)"],[1040,1120,24,"rgba(255,194,201,.65)"]].forEach(p=>blossom(...p));
-
-      ctx.textAlign="center";ctx.textBaseline="middle";
-      ctx.fillStyle="#f6d77f";ctx.font="600 32px 'Be Vietnam Pro', system-ui, sans-serif";
-      ctx.fillText("XUÂN AN KHANG • VẠN SỰ NHƯ Ý",width/2,Math.round(height*.34));
-      ctx.shadowColor="rgba(0,0,0,.45)";ctx.shadowBlur=18;
-      ctx.fillStyle="#ffe49a";ctx.font="bold 92px Georgia, 'Times New Roman', serif";
-      ctx.fillText("Tết Đinh Mùi",width/2,Math.round(height*.385));
-      ctx.shadowBlur=0;
-      ctx.fillStyle="#f7d77e";ctx.font="500 34px 'Be Vietnam Pro', system-ui, sans-serif";
-      ctx.fillText("2027  •  MÙNG 1 TẾT 06.02.2027",width/2,Math.round(height*.415));
-
-      const now=Date.now(),diff=Math.max(0,TARGET_TET-now);
-      const values=diff===0?["00","00","00"]: [pad(diff/86400000),pad(diff%86400000/3600000),pad(diff%3600000/60000)];
-      const labels=["NGÀY","GIỜ","PHÚT"],boxY=Math.round(height*.47),boxW=310,boxH=310,gap=28,start=(width-(boxW*3+gap*2))/2;
-      for(let i=0;i<3;i++){
-        const x=start+i*(boxW+gap),y=boxY;
-        ctx.fillStyle="rgba(48,2,4,.52)";roundedRect(x,y,boxW,boxH,34);ctx.fill();
-        ctx.strokeStyle="rgba(246,203,85,.62)";ctx.lineWidth=3;ctx.stroke();
-        ctx.fillStyle="#ffe49a";ctx.font="bold 106px 'Be Vietnam Pro', system-ui, sans-serif";ctx.fillText(values[i],x+boxW/2,y+132);
-        ctx.fillStyle="#f4d988";ctx.font="600 30px 'Be Vietnam Pro', system-ui, sans-serif";ctx.fillText(labels[i],x+boxW/2,y+228);
-      }
-      ctx.fillStyle="#f8e7bd";ctx.font="italic 38px Georgia, 'Times New Roman', serif";
-      ctx.fillText(diff===0?"Chúc Mừng Năm Mới!":"Một mùa xuân bình an đang đến",width/2,boxY+boxH+125);
-
-      ctx.fillStyle="rgba(255,225,155,.7)";ctx.font="500 26px 'Be Vietnam Pro', system-ui, sans-serif";
-      const date=new Intl.DateTimeFormat("vi-VN",{day:"2-digit",month:"2-digit",year:"numeric",timeZone:"Asia/Ho_Chi_Minh"}).format(new Date());
-      ctx.fillText(`TẠO NGÀY ${date}  •  GIỜ VIỆT NAM`,width/2,height-145);
-      return new Promise((resolve,reject)=>wallpaperCanvas.toBlob(blob=>blob?resolve(blob):reject(new Error("Không thể tạo ảnh hình nền.")),"image/png"));
-    }
-    async function openWallpaper(){
-      wallpaperModal.classList.remove("hidden");wallpaperModal.classList.add("flex");
-      try{
-        wallpaperBlob=await drawWallpaper();
-        wallpaperPreview.src=URL.createObjectURL(wallpaperBlob);
-      }catch(error){
-        wallpaperModal.classList.add("hidden");wallpaperModal.classList.remove("flex");
-        alert(error.message);
+    function removeItem(id) { cart = cart.filter(x => x.id !== id); renderCart(); }
+    function renderCart() {
+      document.getElementById("cartCount").textContent = cart.reduce((n,x) => n+x.qty,0);
+      const footer = document.getElementById("cartFooter");
+      if (!cart.length) {
+        footer.classList.add("hidden");
+        document.getElementById("cartItems").innerHTML = '<div class="py-16 text-center"><i class="fa-solid fa-cart-shopping mb-3 text-3xl text-slate-300"></i><p class="font-bold">Giỏ hàng đang trống</p></div>';
+      } else {
+        footer.classList.remove("hidden");
+        document.getElementById("cartItems").innerHTML = cart.map(p => `
+          <div class="flex gap-3 rounded-2xl border p-3">
+            <div class="flex h-16 w-16 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br ${p.bg} text-xl text-white"><i class="fa-solid ${p.icon}"></i></div>
+            <div class="min-w-0 flex-1"><h4 class="truncate text-sm font-bold">${p.name}</h4><strong class="text-sm text-orange-600">${money(p.price)}</strong>
+              <div class="mt-2 flex items-center justify-between"><div class="flex overflow-hidden rounded-lg border"><button onclick="changeQty(${p.id},-1)" class="h-7 w-7 bg-slate-100">−</button><span class="flex h-7 w-8 items-center justify-center text-sm">${p.qty}</span><button onclick="changeQty(${p.id},1)" class="h-7 w-7 bg-slate-100">+</button></div><button onclick="removeItem(${p.id})" class="text-xs text-red-500"><i class="fa-solid fa-trash-can mr-1"></i>Xóa</button></div>
+            </div>
+          </div>`).join("");
+        document.getElementById("cartTotal").textContent = money(cart.reduce((n,x) => n+x.price*x.qty,0));
       }
     }
-    function closeWallpaper(){
-      wallpaperModal.classList.add("hidden");wallpaperModal.classList.remove("flex");
-      if(wallpaperPreview.src.startsWith("blob:"))URL.revokeObjectURL(wallpaperPreview.src);
+    const overlay = document.getElementById("cartOverlay"), drawer = document.getElementById("cartDrawer");
+    document.getElementById("openCart").onclick = () => { overlay.classList.remove("hidden"); requestAnimationFrame(() => drawer.classList.remove("translate-x-full")); };
+    document.getElementById("closeCart").onclick = () => { drawer.classList.add("translate-x-full"); setTimeout(() => overlay.classList.add("hidden"),280); };
+    overlay.addEventListener("click", e => { if(e.target === overlay) document.getElementById("closeCart").click(); });
+
+    document.getElementById("checkoutForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const lines = cart.map(p => `- ${p.name} x${p.qty}: ${money(p.price*p.qty)}`);
+      const total = cart.reduce((n,p) => n+p.price*p.qty,0);
+      const text = ["ĐƠN HÀNG MỚI",`Khách: ${custName.value}`,`SĐT: ${custPhone.value}`,`Địa chỉ: ${custAddress.value}`,...lines,`Tổng: ${money(total)}`].join("\n");
+      window.open("https://zalo.me/0369197116","_blank");
+      toast("Đơn hàng đã sẵn sàng, vui lòng gửi tin nhắn qua Zalo");
+      navigator.clipboard?.writeText(text);
+      cart=[]; renderCart(); e.target.reset(); drawer.classList.add("translate-x-full"); setTimeout(()=>overlay.classList.add("hidden"),280);
+    });
+
+    function openRepair(service) {
+      if(service) document.getElementById("repairService").value = service;
+      const modal = document.getElementById("repairModal"); modal.classList.remove("hidden"); modal.classList.add("flex");
     }
-    document.getElementById("wallpaper-btn").onclick=openWallpaper;
-    document.getElementById("wallpaper-close").onclick=closeWallpaper;
-    wallpaperModal.onclick=e=>{if(e.target===wallpaperModal)closeWallpaper()};
-    document.getElementById("wallpaper-save").onclick=async()=>{
-      if(!wallpaperBlob)return;
-      const file=new File([wallpaperBlob],"tet-dinh-mui-2027.png",{type:"image/png"});
-      if(navigator.canShare?.({files:[file]})&&navigator.share){
-        try{await navigator.share({files:[file],title:"Hình nền Tết Đinh Mùi 2027"})}
-        catch(error){if(error.name!=="AbortError")alert("Không thể mở bảng chia sẻ. Hãy chạm giữ ảnh xem trước để lưu vào Ảnh.")}
-      }else{
-        const link=document.createElement("a");link.href=URL.createObjectURL(wallpaperBlob);link.download=file.name;link.click();
-        setTimeout(()=>URL.revokeObjectURL(link.href),1000);
-      }
-    };
+    function closeRepair() { const modal=document.getElementById("repairModal"); modal.classList.add("hidden"); modal.classList.remove("flex"); }
+    document.getElementById("repairModal").addEventListener("click", e => { if(e.target === e.currentTarget) closeRepair(); });
+    document.getElementById("repairForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const text = [`LỊCH SỬA CHỮA / LẮP ĐẶT`,`Dịch vụ: ${repairService.value}`,`Khách: ${repairName.value}`,`SĐT: ${repairPhone.value}`,`Địa chỉ: ${repairAddress.value}`,`Tình trạng: ${repairNote.value || "Chưa mô tả"}`].join("\n");
+      navigator.clipboard?.writeText(text); window.open("https://zalo.me/0369197116","_blank"); toast("Đã sao chép nội dung, vui lòng gửi qua Zalo"); e.target.reset(); closeRepair();
+    });
 
-    const modal=document.getElementById("guide-modal");
-    function closeGuide(){modal.classList.add("hidden");modal.classList.remove("flex")}
-    document.getElementById("guide-btn").onclick=()=>{modal.classList.remove("hidden");modal.classList.add("flex")};
-    document.getElementById("guide-close").onclick=closeGuide;document.getElementById("guide-ok").onclick=closeGuide;
-    modal.onclick=e=>{if(e.target===modal)closeGuide()};
+    document.getElementById("menuButton").onclick = () => document.getElementById("mobileMenu").classList.toggle("hidden");
+    document.querySelectorAll("#mobileMenu a").forEach(a => a.onclick = () => document.getElementById("mobileMenu").classList.add("hidden"));
 
-    const overlay=document.getElementById("fw-overlay");
-    function closeFw(){fwMode=false;overlay.classList.add("hidden");overlay.classList.remove("flex");overlay.classList.add("pointer-events-none");stopAuto()}
-    document.getElementById("firework-btn").onclick=()=>{fwMode=true;overlay.classList.remove("hidden");overlay.classList.add("flex");overlay.classList.remove("pointer-events-none");salvo();if(autoFw)startAuto()};
-    document.getElementById("fw-close").onclick=e=>{e.stopPropagation();closeFw()};
-    document.getElementById("fw-boom").onclick=e=>{e.stopPropagation();salvo()};
-    document.getElementById("fw-auto").onclick=e=>{e.stopPropagation();autoFw=!autoFw;e.currentTarget.textContent=autoFw?"🔄 Tự động: BẬT":"🔄 Tự động: TẮT";autoFw?startAuto():stopAuto()};
-    overlay.onclick=e=>{if(!e.target.closest("button"))burst(e.clientX,e.clientY)};
+    document.querySelectorAll(".channel").forEach((btn,i) => btn.onclick = () => {
+      document.querySelectorAll(".channel").forEach(b => b.classList.remove("bg-white","text-slate-900"));
+      btn.classList.add("bg-white","text-slate-900");
+      document.getElementById("tvIcon").className = `fa-solid ${btn.dataset.icon} mb-2 text-3xl text-sky-300`;
+      document.getElementById("tvTitle").textContent = btn.dataset.title;
+      document.getElementById("tvDesc").textContent = btn.dataset.desc;
+    });
+    document.querySelector(".channel").classList.add("bg-white","text-slate-900");
 
-    window.addEventListener("resize",()=>{resize();createPetals()});
-    window.addEventListener("load",()=>{resize();createPetals();applyPromo();updateDate();updateCountdown();setInterval(updateCountdown,1000);animate()});
+    function toast(message) {
+      const el=document.createElement("div"); el.className="toast rounded-2xl bg-emerald-600 px-5 py-3 text-sm font-bold text-white shadow-xl";
+      el.innerHTML=`<i class="fa-solid fa-circle-check mr-2"></i>${message}`; document.getElementById("toastContainer").appendChild(el);
+      setTimeout(()=>el.remove(),3000);
+    }
+
+    const now = new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Ho_Chi_Minh",hour:"2-digit",minute:"2-digit",hour12:false}).format(new Date());
+    const open = now >= "07:30" && now < "21:00";
+    document.getElementById("openStatus").textContent = open ? "Đang mở cửa · đến 21:00" : "Đã đóng cửa · mở lại 7:30";
+    document.getElementById("statusDot").className = `fa-solid fa-circle mr-2 text-[8px] ${open?"text-emerald-400":"text-red-400"}`;
+    renderProducts(); renderCart();
   </script>
 </body>
 </html>
