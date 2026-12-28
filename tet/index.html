@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Đếm Ngược Tết 2027</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><text y=%2250%22 font-size=%2250%22>春</text></svg>">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="sky-glow glow-one"></div><div class="sky-glow glow-two"></div>
+  <div id="fireworks" aria-hidden="true"></div>
+
+  <header>
+    <a class="brand" href="#" aria-label="Trang chủ">
+      <span class="brand-mark"><span>春</span></span>
+      <span>TẾT VIỆT</span>
+    </a>
+    <nav aria-label="Điều hướng">
+      <a class="active" href="#">Trang chủ</a>
+      <a href="#tradition">Truyền thống</a>
+      <a href="#countdown">Đếm ngược</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="countdown">
+      <div class="lantern lantern-left" aria-hidden="true"><i></i><span>福</span><b></b></div>
+      <div class="lantern lantern-right" aria-hidden="true"><i></i><span>春</span><b></b></div>
+
+      <div class="year-badge">TẾT NGUYÊN ĐÁN <strong>2027</strong></div>
+      <h1>Đếm ngược đến Tết Nguyên Đán</h1>
+      <p class="subtitle">Xuân đến — May mắn đến — Niềm vui tròn đầy</p>
+
+      <div class="countdown" aria-live="polite">
+        <div class="time-box"><strong id="days">051</strong><span>NGÀY</span></div>
+        <b class="separator">:</b>
+        <div class="time-box"><strong id="hours">18</strong><span>GIỜ</span></div>
+        <b class="separator">:</b>
+        <div class="time-box"><strong id="minutes">42</strong><span>PHÚT</span></div>
+        <b class="separator">:</b>
+        <div class="time-box"><strong id="seconds">09</strong><span>GIÂY</span></div>
+      </div>
+
+      <div class="lunar">
+        <span class="flower">❧</span>
+        <div><small>Mùng một Tết • Thứ Tư</small><strong>17 · 02 · 2027</strong></div>
+        <span class="flower mirrored">❧</span>
+      </div>
+
+      <button class="wish-button" id="wishButton"><span>✦</span> Gửi lời chúc Tết <span>✦</span></button>
+    </section>
+
+    <section class="tradition" id="tradition">
+      <article><span class="icon">✿</span><div><strong>Đón Xuân</strong><small>Khởi đầu an lành</small></div></article>
+      <article><span class="icon">🏮</span><div><strong>Sum Vầy</strong><small>Bên nhau trọn vị</small></div></article>
+      <article><span class="icon">🧧</span><div><strong>May Mắn</strong><small>Lộc vàng bình an</small></div></article>
+    </section>
+  </main>
+
+  <div class="wish-modal" id="wishModal" role="dialog" aria-modal="true" aria-labelledby="wishTitle">
+    <div class="wish-card">
+      <button class="close" id="closeModal" aria-label="Đóng">×</button>
+      <div class="wish-seal">福</div>
+      <h2 id="wishTitle">Lời chúc an lành</h2>
+      <p id="wishText">Chúc năm mới vạn sự như ý, gia đình an khang, công việc hanh thông và trọn vẹn yêu thương.</p>
+      <button id="anotherWish">Chúc một câu khác</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
