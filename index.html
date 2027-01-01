@@ -1,352 +1,232 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="vi">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Điện Tử Xuân Tuấn</title>
-  <link rel="stylesheet" href="./tailwind.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Quản Lý Chi Tiêu & Công Nợ - Xuân Tuấn</title>
   <style>
-    html { scroll-behavior: smooth }
-    body { font-family: 'Be Vietnam Pro', sans-serif }
-    .hero { background: radial-gradient(circle at 85% 20%, rgba(56,189,248,.30), transparent 28%), radial-gradient(circle at 15% 100%, rgba(249,115,22,.22), transparent 32%), #07122b }
-    .stage { background: radial-gradient(circle at 50% 45%, #fff 0, #edf3ff 72%, #dde8fa 100%) }
-    .no-scrollbar::-webkit-scrollbar { display:none }
-    .drawer { transition: transform .28s ease }
-    .toast { animation: toast-in .25s ease-out forwards }
-    @keyframes toast-in { from { opacity:0; transform:translateY(-8px) } to { opacity:1; transform:none } }
+    :root {
+      --primary:#1a73e8; --primary-dark:#1557b0; --accent:#f97316;
+      --bg:#f3f6fb; --card:#fff; --text:#1e293b; --muted:#64748b;
+      --income:#16a34a; --expense:#dc2626; --warning:#d97706;
+      --border:#e2e8f0; --radius:14px;
+    }
+    *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+    body{background:var(--bg);color:var(--text);padding-bottom:40px}
+    header{background:linear-gradient(135deg,var(--primary),#0f4c9c);color:#fff;padding:16px 14px 12px;position:sticky;top:0;z-index:10;box-shadow:0 2px 10px rgba(0,0,0,.12)}
+    .header-top,.tabs,main{max-width:760px;margin-left:auto;margin-right:auto}
+    .header-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+    header h1{font-size:17px}
+    .backup-btns button{background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.35);color:#fff;padding:5px 9px;border-radius:8px;font-size:12px;cursor:pointer;margin-left:4px}
+    .tabs{display:flex;background:rgba(255,255,255,.18);border-radius:10px;padding:4px;gap:4px}
+    .tab-btn{flex:1;border:none;background:transparent;color:rgba(255,255,255,.92);padding:8px 4px;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}
+    .tab-btn.active{background:#fff;color:var(--primary)}
+    main{margin-top:14px;padding:0 12px}
+    .hidden{display:none!important}
+    .summary-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+    .sum-card{background:var(--card);border-radius:var(--radius);padding:12px 8px;box-shadow:0 1px 4px rgba(0,0,0,.05);border:1px solid var(--border);text-align:center}
+    .sum-card .label{font-size:11px;color:var(--muted);margin-bottom:4px}
+    .sum-card .val{font-size:14px;font-weight:700;word-break:break-word}
+    .val.in{color:var(--income)} .val.out{color:var(--expense)} .val.bal{color:var(--primary)} .val.warn{color:var(--warning)}
+    .card{background:var(--card);border-radius:var(--radius);padding:14px;margin-bottom:14px;box-shadow:0 1px 4px rgba(0,0,0,.05);border:1px solid var(--border)}
+    .card h2{font-size:15px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+    .type-toggle{display:flex;gap:8px;margin-bottom:12px}
+    .type-btn{flex:1;padding:10px;border-radius:10px;border:1.5px solid var(--border);background:#f8fafc;font-weight:700;font-size:14px;cursor:pointer}
+    .type-btn.expense.active{border-color:var(--expense);background:#fef2f2;color:var(--expense)}
+    .type-btn.income.active{border-color:var(--income);background:#f0fdf4;color:var(--income)}
+    .form-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+    label.field-label{display:block;font-size:12px;color:var(--muted);margin-bottom:4px;font-weight:500}
+    input,select{width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:10px;font-size:15px;background:#fff;color:var(--text);outline:none}
+    input:focus,select:focus{border-color:var(--primary)}
+    .btn-submit{width:100%;padding:12px;border:none;border-radius:10px;background:var(--primary);color:#fff;font-size:15px;font-weight:700;cursor:pointer;margin-top:6px}
+    .btn-submit.orange{background:var(--accent)}
+    .btn-submit:active{transform:scale(.99)}
+    .filter-bar{display:flex;gap:6px;align-items:center}
+    .filter-bar input[type=month],.filter-bar select{padding:6px 10px;font-size:13px;width:auto}
+    .tx-list{list-style:none}
+    .tx-item{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--border);gap:10px}
+    .tx-item:last-child{border-bottom:none}
+    .tx-info{flex:1;min-width:0}
+    .tx-info .tx-cat{font-size:14px;font-weight:700}
+    .tx-info .tx-meta{font-size:12px;color:var(--muted);margin-top:2px;line-height:1.4}
+    .tx-right{text-align:right;display:flex;align-items:center;gap:6px}
+    .tx-amt{font-size:14px;font-weight:700;white-space:nowrap}
+    .tx-amt.in{color:var(--income)} .tx-amt.out{color:var(--expense)}
+    .btn-del,.btn-mini{border:none;background:#f1f5f9;color:#475569;border-radius:6px;padding:5px 8px;cursor:pointer;font-size:12px;text-decoration:none;display:inline-block}
+    .btn-del:hover{background:#fee2e2;color:var(--expense)}
+    .btn-mini.pay{background:#dcfce7;color:#15803d;font-weight:700}
+    .btn-mini.call{background:#dbeafe;color:#1d4ed8;font-weight:700}
+    .btn-mini.zalo{background:#fff7ed;color:#c2410c;font-weight:700}
+    .badge{display:inline-block;padding:2px 7px;border-radius:99px;font-size:11px;font-weight:700;margin-left:4px}
+    .badge.overdue{background:#fee2e2;color:#b91c1c} .badge.today{background:#ffedd5;color:#c2410c}
+    .badge.upcoming{background:#e0f2fe;color:#0369a1} .badge.paid{background:#dcfce7;color:#15803d}
+    .debt-item{padding:12px 0;border-bottom:1px solid var(--border)}
+    .debt-item:last-child{border-bottom:none}
+    .debt-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+    .debt-name{font-size:15px;font-weight:700}
+    .debt-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+    .empty{text-align:center;color:var(--muted);font-size:13px;padding:20px 0}
+    .cat-bar{margin-bottom:8px}
+    .cat-bar-top{display:flex;justify-content:space-between;font-size:13px;margin-bottom:3px}
+    .progress{background:#e2e8f0;border-radius:99px;height:8px;overflow:hidden}
+    .progress-fill{height:100%;background:var(--accent);border-radius:99px}
+    @media(max-width:480px){.form-row{grid-template-columns:1fr}.header-top h1{font-size:15px}.backup-btns button{padding:5px 6px}.sum-card .val{font-size:12px}}
   </style>
 </head>
-<body class="bg-slate-50 text-slate-800">
-  <div class="bg-[#07122b] text-white text-xs sm:text-sm">
-    <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-2">
-      <span><i id="statusDot" class="fa-solid fa-circle mr-2 text-[8px] text-emerald-400"></i><span id="openStatus">Mở cửa 7:30 - 21:00 hằng ngày</span></span>
-      <a href="tel:0369197116" class="font-bold text-amber-300"><i class="fa-solid fa-phone mr-1.5"></i>0369 197 116</a>
-    </div>
-  </div>
-
-  <header class="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur">
-    <div class="mx-auto flex h-[72px] max-w-7xl items-center gap-4 px-4">
-      <a href="#trang-chu" class="flex shrink-0 items-center gap-3">
-        <div class="flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-blue-600 to-blue-900 text-white shadow">
-          <i class="fa-solid fa-bolt"></i>
-        </div>
-        <div class="leading-tight">
-          <div class="text-lg font-extrabold text-blue-900 sm:text-xl">XUÂN TUẤN</div>
-          <div class="text-[10px] font-bold uppercase tracking-wider text-orange-500">Điện Tử &amp; Dịch Vụ</div>
-        </div>
-      </a>
-      <nav class="ml-auto hidden items-center gap-7 font-semibold text-slate-600 lg:flex">
-        <a class="hover:text-blue-600" href="#trang-chu">Trang chủ</a>
-        <a class="hover:text-blue-600" href="#san-pham">Sản phẩm</a>
-        <a class="hover:text-blue-600" href="#dich-vu">Dịch vụ</a>
-        <a class="hover:text-blue-600" href="#lien-he">Liên hệ</a>
-      </nav>
-      <div class="ml-auto hidden w-64 lg:block">
-        <div class="relative">
-          <input id="desktopSearch" class="w-full rounded-full border border-slate-200 bg-slate-100 py-2.5 pl-10 pr-4 text-sm outline-none focus:border-blue-500 focus:bg-white" placeholder="Tìm sản phẩm...">
-          <i class="fa-solid fa-magnifying-glass absolute left-4 top-3 text-slate-400"></i>
-        </div>
-      </div>
-      <button id="openCart" class="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-blue-50 text-blue-700" aria-label="Mở giỏ hàng">
-        <i class="fa-solid fa-cart-shopping"></i>
-        <span id="cartCount" class="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-orange-500 px-1 text-[10px] font-bold text-white">0</span>
-      </button>
-      <button id="menuButton" class="flex h-11 w-11 items-center justify-center rounded-xl bg-slate-100 lg:hidden" aria-label="Mở menu">
-        <i class="fa-solid fa-bars"></i>
-      </button>
-    </div>
-    <div class="border-t border-slate-100 px-4 py-2 lg:hidden">
-      <div class="relative mx-auto max-w-7xl">
-        <input id="mobileSearch" class="w-full rounded-full border border-slate-200 bg-slate-100 py-2.5 pl-10 pr-4 text-sm outline-none" placeholder="Tìm tivi, loa, camera...">
-        <i class="fa-solid fa-magnifying-glass absolute left-4 top-3 text-slate-400"></i>
+<body>
+  <header>
+    <div class="header-top">
+      <h1>📒 Sổ Thu Chi & Công Nợ</h1>
+      <div class="backup-btns">
+        <button onclick="exportData()">Xuất JSON</button>
+        <button onclick="importFile.click()">Nhập JSON</button>
+        <input type="file" id="importFile" accept=".json" style="display:none" onchange="importData(event)">
       </div>
     </div>
-    <nav id="mobileMenu" class="hidden border-t bg-white px-4 py-3 lg:hidden">
-      <a class="block rounded-lg px-3 py-2.5 font-semibold" href="#trang-chu">Trang chủ</a>
-      <a class="block rounded-lg px-3 py-2.5 font-semibold" href="#san-pham">Sản phẩm</a>
-      <a class="block rounded-lg px-3 py-2.5 font-semibold" href="#dich-vu">Dịch vụ</a>
-      <a class="block rounded-lg px-3 py-2.5 font-semibold" href="#lien-he">Liên hệ</a>
-    </nav>
+    <div class="tabs">
+      <button class="tab-btn active" id="tab-family" onclick="switchBook('family')">🏠 Gia Đình</button>
+      <button class="tab-btn" id="tab-shop" onclick="switchBook('shop')">🏪 Cửa Hàng</button>
+      <button class="tab-btn" id="tab-debt" onclick="switchBook('debt')">🤝 Công Nợ</button>
+    </div>
   </header>
 
   <main>
-    <section id="trang-chu" class="hero overflow-hidden text-white">
-      <div class="mx-auto grid max-w-7xl items-center gap-10 px-4 py-14 md:grid-cols-2 md:py-20">
-        <div>
-          <div class="mb-5 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-sm text-sky-200">
-            <i class="fa-solid fa-bolt text-amber-300"></i>Mua bán · Sửa chữa · Lắp đặt
-          </div>
-          <h1 class="text-4xl font-extrabold leading-tight md:text-6xl">Điện Tử Xuân Tuấn</h1>
-          <p class="mt-3 text-2xl font-bold text-transparent bg-gradient-to-r from-amber-300 to-orange-500 bg-clip-text md:text-4xl">Uy Tín, Chất Lượng, Giá Tốt</p>
-          <p class="mt-6 max-w-xl leading-relaxed text-slate-300">Chuyên mua bán, sửa chữa Tivi, điện thoại, laptop và lắp đặt camera. Tư vấn rõ tình trạng, giá bán và chế độ bảo hành.</p>
-          <div class="mt-8 flex flex-col gap-3 sm:flex-row">
-            <a href="#san-pham" class="rounded-full bg-gradient-to-r from-orange-600 to-amber-500 px-7 py-4 text-center font-bold shadow-lg shadow-orange-950/30"><i class="fa-solid fa-bag-shopping mr-2"></i>Mua sắm ngay</a>
-            <button onclick="openRepair()" class="rounded-full border border-white/30 bg-white/10 px-7 py-4 font-bold hover:bg-white/20"><i class="fa-solid fa-screwdriver-wrench mr-2"></i>Đặt lịch sửa chữa</button>
-          </div>
+    <section id="section-cashflow">
+      <div class="summary-grid">
+        <div class="sum-card"><div class="label">Tổng Thu</div><div class="val in" id="totalIncome">0 ₫</div></div>
+        <div class="sum-card"><div class="label">Tổng Chi</div><div class="val out" id="totalExpense">0 ₫</div></div>
+        <div class="sum-card"><div class="label">Số Dư Tháng</div><div class="val bal" id="totalBalance">0 ₫</div></div>
+      </div>
+      <div class="card">
+        <h2>Ghi nhanh giao dịch</h2>
+        <div class="type-toggle">
+          <button class="type-btn expense active" id="btnExpense" onclick="setType('expense')">- Khoản Chi</button>
+          <button class="type-btn income" id="btnIncome" onclick="setType('income')">+ Khoản Thu</button>
         </div>
-        <div class="mx-auto w-full max-w-lg">
-          <div class="rounded-[2rem] border-8 border-slate-800 bg-slate-950 p-2 shadow-2xl shadow-sky-500/25">
-            <div id="tvScreen" class="stage relative flex aspect-[4/3] items-center justify-center overflow-hidden rounded-[1.25rem] text-slate-900">
-              <div class="absolute inset-x-5 bottom-5 rounded-2xl bg-slate-900/90 p-5 text-center text-white shadow-xl backdrop-blur">
-                <i id="tvIcon" class="fa-solid fa-tv mb-2 text-3xl text-sky-300"></i>
-                <h2 id="tvTitle" class="text-lg font-bold">Tivi bật không lên hình?</h2>
-                <p id="tvDesc" class="mt-1 text-sm text-slate-300">Kiểm tra nguồn, bo mạch và màn hình.</p>
-              </div>
-            </div>
-          </div>
-          <div class="mt-5 grid grid-cols-4 gap-2">
-            <button class="channel rounded-2xl border border-white/20 bg-white/10 p-3 text-xs font-bold" data-icon="fa-tv" data-title="Tivi bật không lên hình?" data-desc="Kiểm tra nguồn, bo mạch và màn hình."><i class="fa-solid fa-tv mb-1 block"></i>Tivi</button>
-            <button class="channel rounded-2xl border border-white/20 bg-white/10 p-3 text-xs font-bold" data-icon="fa-mobile-screen" data-title="Điện thoại trục trặc?" data-desc="Kiểm tra, tư vấn và sửa chữa thiết bị."><i class="fa-solid fa-mobile-screen mb-1 block"></i>Điện thoại</button>
-            <button class="channel rounded-2xl border border-white/20 bg-white/10 p-3 text-xs font-bold" data-icon="fa-laptop" data-title="Laptop chạy chậm?" data-desc="Bảo trì, nâng cấp và sửa lỗi phần cứng."><i class="fa-solid fa-laptop mb-1 block"></i>Laptop</button>
-            <button class="channel rounded-2xl border border-white/20 bg-white/10 p-3 text-xs font-bold" data-icon="fa-video" data-title="An tâm từ xa" data-desc="Lắp đặt camera và hướng dẫn sử dụng."><i class="fa-solid fa-video mb-1 block"></i>Camera</button>
-          </div>
+        <div class="form-row">
+          <div><label class="field-label">Số tiền (VNĐ)</label><input type="text" id="amountInput" inputmode="numeric" placeholder="Ví dụ: 150.000" oninput="formatMoneyInput(this)"></div>
+          <div><label class="field-label">Ngày</label><input type="date" id="dateInput"></div>
         </div>
+        <div class="form-row">
+          <div><label class="field-label">Danh mục</label><select id="categorySelect"></select></div>
+          <div><label class="field-label">Nguồn tiền</label><select id="walletSelect"><option>Tiền mặt</option><option>Chuyển khoản</option><option>Ví điện tử</option></select></div>
+        </div>
+        <div style="margin-bottom:8px"><label class="field-label">Ghi chú</label><input type="text" id="noteInput" placeholder="Ghi chú ngắn (nếu có)..."></div>
+        <button class="btn-submit" onclick="addTransaction()">Lưu giao dịch</button>
+      </div>
+      <div class="card">
+        <h2><span>Tỷ trọng chi theo danh mục</span><span class="filter-bar"><input type="month" id="monthFilter" onchange="renderCashflow()"></span></h2>
+        <div id="categoryStats"></div>
+      </div>
+      <div class="card">
+        <h2>Lịch sử giao dịch (<span id="txCount">0</span>)</h2>
+        <ul class="tx-list" id="txList"></ul>
       </div>
     </section>
 
-    <section id="san-pham" class="bg-white py-14 md:py-20">
-      <div class="mx-auto max-w-7xl px-4">
-        <div class="mb-8">
-          <p class="text-sm font-bold uppercase tracking-wider text-blue-600">Cửa hàng trực tuyến</p>
-          <h2 class="mt-1 text-3xl font-extrabold">Sản phẩm nổi bật</h2>
-        </div>
-        <div id="filters" class="no-scrollbar mb-8 flex gap-2 overflow-x-auto pb-2">
-          <button data-category="all" class="cat active shrink-0 rounded-full bg-blue-600 px-5 py-2.5 text-sm font-bold text-white">Tất cả</button>
-          <button data-category="tv-audio" class="cat shrink-0 rounded-full border border-slate-200 bg-white px-5 py-2.5 text-sm font-bold">Tivi &amp; Âm thanh</button>
-          <button data-category="accessories" class="cat shrink-0 rounded-full border border-slate-200 bg-white px-5 py-2.5 text-sm font-bold">Phụ kiện</button>
-          <button data-category="smart" class="cat shrink-0 rounded-full border border-slate-200 bg-white px-5 py-2.5 text-sm font-bold">Thiết bị thông minh</button>
-        </div>
-        <div id="productGrid" class="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4 md:gap-6"></div>
-        <div id="emptyState" class="hidden rounded-3xl border border-slate-200 py-16 text-center">
-          <i class="fa-solid fa-magnifying-glass text-3xl text-slate-300"></i>
-          <h3 class="mt-3 font-bold">Không tìm thấy sản phẩm phù hợp</h3>
-        </div>
+    <section id="section-debt" class="hidden">
+      <div class="summary-grid">
+        <div class="sum-card"><div class="label">Tổng Còn Nợ</div><div class="val out" id="debtTotalRemain">0 ₫</div></div>
+        <div class="sum-card"><div class="label">Đã Thu Lại</div><div class="val in" id="debtTotalPaid">0 ₫</div></div>
+        <div class="sum-card"><div class="label">Quá Hạn / Hôm Nay</div><div class="val warn" id="debtDueCount">0</div></div>
       </div>
-    </section>
-
-    <section id="dich-vu" class="hero py-14 text-white md:py-20">
-      <div class="mx-auto max-w-7xl px-4">
-        <div class="mx-auto mb-10 max-w-2xl text-center">
-          <p class="text-sm font-bold uppercase tracking-wider text-amber-300">Dịch vụ tận tâm</p>
-          <h2 class="mt-2 text-3xl font-extrabold">Sửa chữa &amp; Lắp đặt</h2>
+      <div class="card">
+        <h2>Ghi khoản nợ mới</h2>
+        <div class="form-row">
+          <div><label class="field-label">Tên khách hàng *</label><input type="text" id="debtName" placeholder="Ví dụ: Anh Hùng - Hợp Tiến"></div>
+          <div><label class="field-label">Số điện thoại / Zalo</label><input type="tel" id="debtPhone" placeholder="09xx..."></div>
         </div>
-        <div class="grid gap-5 md:grid-cols-3">
-          <article class="rounded-3xl border border-white/10 bg-white/5 p-6">
-            <div class="mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-sky-500 text-2xl"><i class="fa-solid fa-tv"></i></div>
-            <h3 class="text-xl font-bold">Sửa chữa Tivi</h3>
-            <p class="mt-2 mb-6 text-sm leading-relaxed text-slate-300">Mất nguồn, có tiếng không hình, lỗi bo mạch và các sự cố màn hình.</p>
-            <button onclick="openRepair('Sửa chữa Tivi')" class="w-full rounded-full bg-white py-3 font-bold text-slate-900">Đăng ký dịch vụ</button>
-          </article>
-          <article class="rounded-3xl border border-white/10 bg-white/5 p-6">
-            <div class="mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-orange-500 text-2xl"><i class="fa-solid fa-laptop"></i></div>
-            <h3 class="text-xl font-bold">Điện thoại &amp; Laptop</h3>
-            <p class="mt-2 mb-6 text-sm leading-relaxed text-slate-300">Kiểm tra, tư vấn và sửa chữa theo tình trạng thực tế.</p>
-            <button onclick="openRepair('Sửa chữa điện thoại & laptop')" class="w-full rounded-full bg-white py-3 font-bold text-slate-900">Đăng ký dịch vụ</button>
-          </article>
-          <article class="rounded-3xl border border-white/10 bg-white/5 p-6">
-            <div class="mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-500 text-2xl"><i class="fa-solid fa-video"></i></div>
-            <h3 class="text-xl font-bold">Lắp đặt camera</h3>
-            <p class="mt-2 mb-6 text-sm leading-relaxed text-slate-300">Tư vấn vị trí, lắp đặt và hướng dẫn sử dụng hệ thống an ninh.</p>
-            <button onclick="openRepair('Lắp đặt camera')" class="w-full rounded-full bg-white py-3 font-bold text-slate-900">Đăng ký dịch vụ</button>
-          </article>
+        <div class="form-row">
+          <div><label class="field-label">Số tiền nợ (VNĐ) *</label><input type="text" id="debtAmount" inputmode="numeric" placeholder="Ví dụ: 500.000" oninput="formatMoneyInput(this)"></div>
+          <div><label class="field-label">Ngày hẹn trả</label><input type="date" id="debtDueDate"></div>
         </div>
+        <div style="margin-bottom:8px"><label class="field-label">Nội dung nợ (máy sửa, hàng mua...)</label><input type="text" id="debtNote" placeholder="Ví dụ: Thay đèn LED TV Samsung"></div>
+        <button class="btn-submit orange" onclick="addDebt()">Lưu khoản nợ</button>
       </div>
-    </section>
-
-    <section class="bg-orange-500 text-white">
-      <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-5 px-4 py-8 text-center md:flex-row md:text-left">
-        <div><h2 class="text-2xl font-extrabold">Thiết bị đang gặp sự cố?</h2><p class="mt-1">Gọi <strong>0369 197 116</strong> để được tư vấn trước.</p></div>
-        <div class="flex gap-3">
-          <a href="tel:0369197116" class="rounded-full bg-white px-6 py-3 font-bold text-orange-700"><i class="fa-solid fa-phone mr-2"></i>Gọi ngay</a>
-          <a href="https://zalo.me/0369197116" target="_blank" class="rounded-full bg-[#07122b] px-6 py-3 font-bold"><i class="fa-solid fa-comment-dots mr-2"></i>Zalo</a>
-        </div>
+      <div class="card">
+        <h2><span>Danh sách công nợ (<span id="debtCount">0</span>)</span><span class="filter-bar"><select id="debtFilter" onchange="renderDebts()"><option value="unpaid">Đang nợ</option><option value="due">Đến hạn / Quá hạn</option><option value="paid">Đã trả hết</option><option value="all">Tất cả</option></select></span></h2>
+        <div id="debtList"></div>
       </div>
     </section>
   </main>
 
-  <footer id="lien-he" class="bg-[#07122b] pb-24 text-slate-300 sm:pb-8">
-    <div class="mx-auto grid max-w-7xl gap-8 px-4 py-12 md:grid-cols-3">
-      <div><div class="mb-4 text-xl font-extrabold text-white">XUÂN TUẤN</div><p class="text-sm">Chuyên mua bán, sửa chữa thiết bị điện tử và lắp đặt camera tại Hợp Tiến, Mậu Lâm, Thanh Hóa.</p></div>
-      <div><h3 class="mb-4 font-bold text-white">Liên hệ</h3><p class="mb-2 text-sm"><i class="fa-solid fa-location-dot mr-2 text-orange-400"></i>Hợp Tiến, Mậu Lâm, Thanh Hóa</p><a class="text-sm" href="tel:0369197116"><i class="fa-solid fa-phone mr-2 text-orange-400"></i>0369 197 116</a></div>
-      <div><h3 class="mb-4 font-bold text-white">Giờ mở cửa</h3><p class="text-sm"><i class="fa-solid fa-clock mr-2 text-orange-400"></i><strong class="text-white">7:30 - 21:00</strong> hằng ngày</p></div>
-    </div>
-    <div class="border-t border-slate-800 py-5 text-center text-xs text-slate-500">© 2026 Điện Tử Xuân Tuấn</div>
-  </footer>
-
-  <nav class="fixed inset-x-0 bottom-0 z-30 grid grid-cols-3 gap-2 border-t bg-white p-2 text-sm font-bold sm:hidden">
-    <a href="tel:0369197116" class="rounded-full bg-orange-600 py-3 text-center text-white"><i class="fa-solid fa-phone mr-1"></i>Gọi</a>
-    <a href="https://zalo.me/0369197116" class="rounded-full bg-blue-600 py-3 text-center text-white"><i class="fa-solid fa-comment-dots mr-1"></i>Zalo</a>
-    <button onclick="openRepair()" class="rounded-full bg-[#07122b] py-3 text-white"><i class="fa-solid fa-calendar-check mr-1"></i>Đặt lịch</button>
-  </nav>
-
-  <div id="cartOverlay" class="fixed inset-0 z-50 hidden bg-slate-900/50">
-    <aside id="cartDrawer" class="drawer absolute right-0 flex h-full w-full max-w-md translate-x-full flex-col bg-white shadow-2xl">
-      <div class="flex items-center justify-between border-b px-5 py-4">
-        <h2 class="font-extrabold"><i class="fa-solid fa-cart-shopping mr-2 text-blue-600"></i>Giỏ hàng của bạn</h2>
-        <button id="closeCart" class="flex h-9 w-9 items-center justify-center rounded-full bg-slate-100"><i class="fa-solid fa-xmark"></i></button>
-      </div>
-      <div id="cartItems" class="flex-1 space-y-3 overflow-y-auto p-4"></div>
-      <div id="cartFooter" class="hidden border-t bg-slate-50 p-5">
-        <div class="mb-4 flex justify-between"><span>Tổng thanh toán</span><strong id="cartTotal" class="text-xl text-orange-600">0₫</strong></div>
-        <form id="checkoutForm" class="space-y-3">
-          <input id="custName" required class="w-full rounded-xl border px-4 py-3 text-sm" placeholder="Họ và tên *">
-          <input id="custPhone" required class="w-full rounded-xl border px-4 py-3 text-sm" placeholder="Số điện thoại *">
-          <input id="custAddress" required class="w-full rounded-xl border px-4 py-3 text-sm" placeholder="Địa chỉ giao hàng *">
-          <button class="w-full rounded-xl bg-orange-500 py-3.5 font-bold text-white" type="submit">Đặt hàng ngay</button>
-        </form>
-      </div>
-    </aside>
-  </div>
-
-  <div id="repairModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 p-4">
-    <div class="max-h-[92vh] w-full max-w-lg overflow-y-auto rounded-3xl bg-white shadow-2xl">
-      <div class="flex items-center justify-between rounded-t-3xl bg-blue-700 px-6 py-5 text-white">
-        <div><h3 class="text-xl font-bold">Đặt lịch sửa chữa</h3><p class="mt-1 text-xs text-blue-100">Chúng tôi sẽ liên hệ để xác nhận</p></div>
-        <button onclick="closeRepair()" class="flex h-9 w-9 items-center justify-center rounded-full bg-white/15"><i class="fa-solid fa-xmark"></i></button>
-      </div>
-      <form id="repairForm" class="space-y-4 p-6">
-        <select id="repairService" class="w-full rounded-xl border bg-slate-50 px-4 py-3 text-sm">
-          <option>Sửa chữa Tivi</option><option>Sửa chữa điện thoại & laptop</option><option>Lắp đặt camera</option><option>Tư vấn & Báo giá</option>
-        </select>
-        <input id="repairName" required class="w-full rounded-xl border bg-slate-50 px-4 py-3 text-sm" placeholder="Họ và tên *">
-        <input id="repairPhone" required class="w-full rounded-xl border bg-slate-50 px-4 py-3 text-sm" placeholder="Số điện thoại *">
-        <input id="repairAddress" required class="w-full rounded-xl border bg-slate-50 px-4 py-3 text-sm" placeholder="Địa chỉ *">
-        <textarea id="repairNote" class="w-full rounded-xl border bg-slate-50 px-4 py-3 text-sm" rows="3" placeholder="Mô tả tình trạng thiết bị"></textarea>
-        <button type="submit" class="w-full rounded-xl bg-orange-500 py-3.5 font-bold text-white">Gửi yêu cầu đặt lịch</button>
-      </form>
-    </div>
-  </div>
-
-  <div id="toastContainer" class="pointer-events-none fixed left-1/2 top-20 z-[60] w-[90%] max-w-md -translate-x-1/2 space-y-2"></div>
-
   <script>
-    const products = [
-      {id:1,name:"Smart Tivi 4K 55 inch Ultra HD",category:"tv-audio",label:"Tivi",price:5500000,oldPrice:null,badge:"Giá tốt",icon:"fa-tv",bg:"from-blue-500 to-indigo-600",desc:"Màn hình tràn viền, hỗ trợ giọng nói tiếng Việt."},
-      {id:2,name:"Loa Kéo Karaoke Bass 40",category:"tv-audio",label:"Âm thanh",price:3450000,oldPrice:3900000,badge:"Bán chạy",icon:"fa-volume-high",bg:"from-orange-500 to-red-500",desc:"Kèm 2 micro, pin dùng 6-8 tiếng."},
-      {id:3,name:"Camera Wi-Fi Xoay 360°",category:"smart",label:"Thiết bị thông minh",price:590000,oldPrice:750000,badge:"Bán chạy",icon:"fa-video",bg:"from-purple-500 to-indigo-600",desc:"Đàm thoại 2 chiều, xem ban đêm có màu."},
-      {id:4,name:"Ổ Cắm Thông Minh Chống Giật",category:"accessories",label:"Phụ kiện",price:220000,oldPrice:280000,badge:"Giảm 21%",icon:"fa-plug",bg:"from-slate-600 to-slate-800",desc:"Tích hợp cổng sạc USB, tự ngắt quá tải."},
-      {id:5,name:"Bộ Phát Wi-Fi 6 Hai Băng Tần",category:"smart",label:"Thiết bị thông minh",price:790000,oldPrice:null,badge:"Chính hãng",icon:"fa-wifi",bg:"from-sky-500 to-blue-700",desc:"Phủ sóng rộng, kết nối ổn định nhiều thiết bị."},
-      {id:6,name:"Cáp HDMI 2.1 Dài 3 Mét",category:"accessories",label:"Phụ kiện",price:165000,oldPrice:210000,badge:"Giá tốt",icon:"fa-ethernet",bg:"from-amber-500 to-orange-600",desc:"Bọc dù chống đứt, truyền 4K/8K ổn định."}
-    ];
-    let category = "all", search = "", cart = [];
-    const money = n => n.toLocaleString("vi-VN") + "₫";
+    const STORAGE_KEY='so_thu_chi_xuan_tuan_v1', DEBT_STORAGE_KEY='so_cong_no_xuan_tuan_v1';
+    const CATEGORIES={
+      family:{expense:['Ăn uống & đi chợ','Điện, nước, mạng','Xăng xe & đi lại','Con cái & học hành','Hiếu hỉ & thăm hỏi','Mua sắm cá nhân','Phát sinh khác'],income:['Lương / Thu nhập chính','Rút từ cửa hàng','Thu nhập phụ','Khác']},
+      shop:{expense:['Nhập hàng / linh kiện','Điện, nước, mạng tiệm','Vận chuyển / ship','Rút lợi nhuận về nhà','Công cụ & bảo trì','Chi phí khác'],income:['Bán hàng','Tiền công sửa chữa','Thu công nợ khách','Thu khác']}
+    };
+    let currentBook='family',currentType='expense';
+    let transactions=JSON.parse(localStorage.getItem(STORAGE_KEY)||'[]');
+    let debts=JSON.parse(localStorage.getItem(DEBT_STORAGE_KEY)||'[]');
+    const pad=n=>String(n).padStart(2,'0');
+    const now=new Date(), todayStr=`${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}`;
+    dateInput.value=todayStr; monthFilter.value=todayStr.slice(0,7);
 
-    function renderProducts() {
-      const filtered = products.filter(p =>
-        (category === "all" || p.category === category) &&
-        (!search || (p.name + " " + p.desc + " " + p.label).toLowerCase().includes(search))
-      );
-      document.getElementById("emptyState").classList.toggle("hidden", filtered.length > 0);
-      document.getElementById("productGrid").innerHTML = filtered.map(p => `
-        <article class="flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white transition hover:-translate-y-1 hover:border-blue-400 hover:shadow-xl md:rounded-3xl">
-          <div class="stage relative flex h-36 items-center justify-center md:h-52">
-            <span class="absolute left-2 top-2 rounded-full bg-orange-500 px-2 py-1 text-[10px] font-bold text-white md:left-3 md:top-3 md:text-xs">${p.badge}</span>
-            <div class="flex h-20 w-20 items-center justify-center rounded-3xl bg-gradient-to-br ${p.bg} text-3xl text-white shadow-xl md:h-28 md:w-28 md:text-5xl"><i class="fa-solid ${p.icon}"></i></div>
-          </div>
-          <div class="flex flex-1 flex-col p-3 md:p-5">
-            <span class="text-[10px] font-bold uppercase text-blue-600 md:text-xs">${p.label}</span>
-            <h3 class="mt-1 text-sm font-bold leading-snug md:text-base">${p.name}</h3>
-            <p class="mt-2 hidden text-sm text-slate-500 md:block">${p.desc}</p>
-            <div class="mt-auto pt-3"><strong class="text-lg text-orange-600 md:text-2xl">${money(p.price)}</strong><div class="h-5 text-xs text-slate-400 line-through">${p.oldPrice ? money(p.oldPrice) : ""}</div></div>
-            <button onclick="addToCart(${p.id})" class="mt-2 rounded-full bg-[#07122b] py-2.5 text-xs font-bold text-white hover:bg-orange-600 md:py-3 md:text-sm"><i class="fa-solid fa-cart-plus mr-1"></i>Thêm vào giỏ</button>
-          </div>
-        </article>`).join("");
+    function saveAll(){localStorage.setItem(STORAGE_KEY,JSON.stringify(transactions));localStorage.setItem(DEBT_STORAGE_KEY,JSON.stringify(debts))}
+    function formatVND(num){return Number(num||0).toLocaleString('vi-VN')+' ₫'}
+    function formatMoneyInput(el){const raw=el.value.replace(/\D/g,'');el.value=raw?Number(raw).toLocaleString('vi-VN'):''}
+    function escapeHtml(value){const el=document.createElement('div');el.textContent=value||'';return el.innerHTML}
+    function switchBook(book){
+      currentBook=book;
+      ['family','shop','debt'].forEach(k=>document.getElementById('tab-'+k).classList.toggle('active',k===book));
+      const isDebt=book==='debt';
+      document.getElementById('section-cashflow').classList.toggle('hidden',isDebt);
+      document.getElementById('section-debt').classList.toggle('hidden',!isDebt);
+      if(isDebt) renderDebts(); else {updateCategoryOptions();renderCashflow()}
     }
-
-    document.querySelectorAll(".cat").forEach(btn => btn.addEventListener("click", () => {
-      document.querySelectorAll(".cat").forEach(b => b.className = "cat shrink-0 rounded-full border border-slate-200 bg-white px-5 py-2.5 text-sm font-bold");
-      btn.className = "cat active shrink-0 rounded-full bg-blue-600 px-5 py-2.5 text-sm font-bold text-white";
-      category = btn.dataset.category;
-      renderProducts();
-    }));
-    function syncSearch(e) { search = e.target.value.trim().toLowerCase(); document.getElementById("desktopSearch").value = e.target.value; document.getElementById("mobileSearch").value = e.target.value; renderProducts(); }
-    document.getElementById("desktopSearch").addEventListener("input", syncSearch);
-    document.getElementById("mobileSearch").addEventListener("input", syncSearch);
-
-    function addToCart(id) {
-      const item = cart.find(x => x.id === id);
-      if (item) item.qty++; else cart.push({...products.find(p => p.id === id), qty:1});
-      renderCart(); toast("Đã thêm sản phẩm vào giỏ hàng");
+    function setType(type){currentType=type;btnExpense.classList.toggle('active',type==='expense');btnIncome.classList.toggle('active',type==='income');updateCategoryOptions()}
+    function updateCategoryOptions(){if(currentBook==='debt')return;const list=CATEGORIES[currentBook][currentType];categorySelect.innerHTML=list.map(c=>`<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('')}
+    function addTransaction(){
+      const amount=Number(amountInput.value.replace(/\D/g,''));if(!amount)return alert('Vui lòng nhập số tiền hợp lệ!');
+      transactions.unshift({id:Date.now().toString(),book:currentBook,type:currentType,amount,date:dateInput.value||todayStr,category:categorySelect.value,wallet:walletSelect.value,note:noteInput.value.trim()});
+      saveAll();amountInput.value='';noteInput.value='';renderCashflow();
     }
-    function changeQty(id, delta) {
-      const item = cart.find(x => x.id === id); if (!item) return;
-      item.qty += delta; if (item.qty <= 0) cart = cart.filter(x => x.id !== id);
-      renderCart();
+    function deleteTx(id){if(confirm('Xóa giao dịch này?')){transactions=transactions.filter(t=>t.id!==id);saveAll();renderCashflow()}}
+    function renderCashflow(){
+      const month=monthFilter.value,filtered=transactions.filter(t=>t.book===currentBook&&t.date.startsWith(month));
+      let totalIn=0,totalOut=0;const catMap={};
+      filtered.forEach(t=>{if(t.type==='income')totalIn+=t.amount;else{totalOut+=t.amount;catMap[t.category]=(catMap[t.category]||0)+t.amount}});
+      totalIncome.textContent=formatVND(totalIn);totalExpense.textContent=formatVND(totalOut);
+      const bal=totalIn-totalOut;totalBalance.textContent=formatVND(bal);totalBalance.style.color=bal>=0?'var(--primary)':'var(--expense)';
+      const entries=Object.entries(catMap).sort((a,b)=>b[1]-a[1]);
+      categoryStats.innerHTML=entries.length?entries.map(([cat,val])=>{const pct=totalOut?Math.round(val/totalOut*100):0;return `<div class="cat-bar"><div class="cat-bar-top"><span>${escapeHtml(cat)}</span><strong>${formatVND(val)} (${pct}%)</strong></div><div class="progress"><div class="progress-fill" style="width:${pct}%"></div></div></div>`}).join(''):'<div class="empty">Chưa có khoản chi nào trong tháng này.</div>';
+      txCount.textContent=filtered.length;
+      txList.innerHTML=filtered.length?filtered.map(t=>`<li class="tx-item"><div class="tx-info"><div class="tx-cat">${escapeHtml(t.category)}</div><div class="tx-meta">${escapeHtml(t.date)} · ${escapeHtml(t.wallet)}${t.note?' · '+escapeHtml(t.note):''}</div></div><div class="tx-right"><span class="tx-amt ${t.type==='income'?'in':'out'}">${t.type==='income'?'+':'-'}${formatVND(t.amount)}</span><button class="btn-del" onclick="deleteTx('${t.id}')">Xóa</button></div></li>`).join(''):'<div class="empty">Chưa có giao dịch nào.</div>';
     }
-    function removeItem(id) { cart = cart.filter(x => x.id !== id); renderCart(); }
-    function renderCart() {
-      document.getElementById("cartCount").textContent = cart.reduce((n,x) => n+x.qty,0);
-      const footer = document.getElementById("cartFooter");
-      if (!cart.length) {
-        footer.classList.add("hidden");
-        document.getElementById("cartItems").innerHTML = '<div class="py-16 text-center"><i class="fa-solid fa-cart-shopping mb-3 text-3xl text-slate-300"></i><p class="font-bold">Giỏ hàng đang trống</p></div>';
-      } else {
-        footer.classList.remove("hidden");
-        document.getElementById("cartItems").innerHTML = cart.map(p => `
-          <div class="flex gap-3 rounded-2xl border p-3">
-            <div class="flex h-16 w-16 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br ${p.bg} text-xl text-white"><i class="fa-solid ${p.icon}"></i></div>
-            <div class="min-w-0 flex-1"><h4 class="truncate text-sm font-bold">${p.name}</h4><strong class="text-sm text-orange-600">${money(p.price)}</strong>
-              <div class="mt-2 flex items-center justify-between"><div class="flex overflow-hidden rounded-lg border"><button onclick="changeQty(${p.id},-1)" class="h-7 w-7 bg-slate-100">−</button><span class="flex h-7 w-8 items-center justify-center text-sm">${p.qty}</span><button onclick="changeQty(${p.id},1)" class="h-7 w-7 bg-slate-100">+</button></div><button onclick="removeItem(${p.id})" class="text-xs text-red-500"><i class="fa-solid fa-trash-can mr-1"></i>Xóa</button></div>
-            </div>
-          </div>`).join("");
-        document.getElementById("cartTotal").textContent = money(cart.reduce((n,x) => n+x.price*x.qty,0));
-      }
+    function addDebt(){
+      const name=debtName.value.trim(),amount=Number(debtAmount.value.replace(/\D/g,''));if(!name||!amount)return alert('Vui lòng nhập Tên khách hàng và Số tiền nợ!');
+      debts.unshift({id:Date.now().toString(),name,phone:debtPhone.value.trim(),totalAmount:amount,paidAmount:0,createdAt:todayStr,dueDate:debtDueDate.value,note:debtNote.value.trim(),payments:[]});
+      saveAll();debtName.value='';debtPhone.value='';debtAmount.value='';debtDueDate.value='';debtNote.value='';renderDebts();
     }
-    const overlay = document.getElementById("cartOverlay"), drawer = document.getElementById("cartDrawer");
-    document.getElementById("openCart").onclick = () => { overlay.classList.remove("hidden"); requestAnimationFrame(() => drawer.classList.remove("translate-x-full")); };
-    document.getElementById("closeCart").onclick = () => { drawer.classList.add("translate-x-full"); setTimeout(() => overlay.classList.add("hidden"),280); };
-    overlay.addEventListener("click", e => { if(e.target === overlay) document.getElementById("closeCart").click(); });
-
-    document.getElementById("checkoutForm").addEventListener("submit", e => {
-      e.preventDefault();
-      const lines = cart.map(p => `- ${p.name} x${p.qty}: ${money(p.price*p.qty)}`);
-      const total = cart.reduce((n,p) => n+p.price*p.qty,0);
-      const text = ["ĐƠN HÀNG MỚI",`Khách: ${custName.value}`,`SĐT: ${custPhone.value}`,`Địa chỉ: ${custAddress.value}`,...lines,`Tổng: ${money(total)}`].join("\n");
-      window.open("https://zalo.me/0369197116","_blank");
-      toast("Đơn hàng đã sẵn sàng, vui lòng gửi tin nhắn qua Zalo");
-      navigator.clipboard?.writeText(text);
-      cart=[]; renderCart(); e.target.reset(); drawer.classList.add("translate-x-full"); setTimeout(()=>overlay.classList.add("hidden"),280);
-    });
-
-    function openRepair(service) {
-      if(service) document.getElementById("repairService").value = service;
-      const modal = document.getElementById("repairModal"); modal.classList.remove("hidden"); modal.classList.add("flex");
+    function recordPayment(id){
+      const d=debts.find(x=>x.id===id);if(!d)return;const remain=d.totalAmount-d.paidAmount;
+      const input=prompt(`Khách "${d.name}" còn nợ ${formatVND(remain)}.\nNhập số tiền khách trả lần này:`,remain);if(input===null)return;
+      const actualPay=Math.min(Number(String(input).replace(/\D/g,'')),remain);if(!actualPay)return alert('Số tiền không hợp lệ!');
+      d.paidAmount+=actualPay;d.payments.push({date:todayStr,amount:actualPay});
+      if(confirm(`Đã ghi nhận trả ${formatVND(actualPay)}.\nBạn có muốn cộng luôn vào "Tổng Thu - Sổ Cửa Hàng" không?`))transactions.unshift({id:(Date.now()+1).toString(),book:'shop',type:'income',amount:actualPay,date:todayStr,category:'Thu công nợ khách',wallet:'Tiền mặt',note:`Thu nợ: ${d.name}${d.note?' ('+d.note+')':''}`});
+      saveAll();renderDebts();
     }
-    function closeRepair() { const modal=document.getElementById("repairModal"); modal.classList.add("hidden"); modal.classList.remove("flex"); }
-    document.getElementById("repairModal").addEventListener("click", e => { if(e.target === e.currentTarget) closeRepair(); });
-    document.getElementById("repairForm").addEventListener("submit", e => {
-      e.preventDefault();
-      const text = [`LỊCH SỬA CHỮA / LẮP ĐẶT`,`Dịch vụ: ${repairService.value}`,`Khách: ${repairName.value}`,`SĐT: ${repairPhone.value}`,`Địa chỉ: ${repairAddress.value}`,`Tình trạng: ${repairNote.value || "Chưa mô tả"}`].join("\n");
-      navigator.clipboard?.writeText(text); window.open("https://zalo.me/0369197116","_blank"); toast("Đã sao chép nội dung, vui lòng gửi qua Zalo"); e.target.reset(); closeRepair();
-    });
-
-    document.getElementById("menuButton").onclick = () => document.getElementById("mobileMenu").classList.toggle("hidden");
-    document.querySelectorAll("#mobileMenu a").forEach(a => a.onclick = () => document.getElementById("mobileMenu").classList.add("hidden"));
-
-    document.querySelectorAll(".channel").forEach((btn,i) => btn.onclick = () => {
-      document.querySelectorAll(".channel").forEach(b => b.classList.remove("bg-white","text-slate-900"));
-      btn.classList.add("bg-white","text-slate-900");
-      document.getElementById("tvIcon").className = `fa-solid ${btn.dataset.icon} mb-2 text-3xl text-sky-300`;
-      document.getElementById("tvTitle").textContent = btn.dataset.title;
-      document.getElementById("tvDesc").textContent = btn.dataset.desc;
-    });
-    document.querySelector(".channel").classList.add("bg-white","text-slate-900");
-
-    function toast(message) {
-      const el=document.createElement("div"); el.className="toast rounded-2xl bg-emerald-600 px-5 py-3 text-sm font-bold text-white shadow-xl";
-      el.innerHTML=`<i class="fa-solid fa-circle-check mr-2"></i>${message}`; document.getElementById("toastContainer").appendChild(el);
-      setTimeout(()=>el.remove(),3000);
+    function copyRemind(id){
+      const d=debts.find(x=>x.id===id);if(!d)return;const remain=d.totalAmount-d.paidAmount;
+      const msg=`Chào ${d.name}, Điện tử Xuân Tuấn gửi thông tin nhắc nhẹ khoản công nợ ${d.note?'('+d.note+') ':''}còn lại là ${formatVND(remain)}${d.dueDate?', hẹn trả ngày '+d.dueDate:''}. Khi nào thuận tiện ${d.name} ghé tiệm hoặc chuyển khoản giúp em nhé. Cảm ơn nhiều ạ!`;
+      if(navigator.clipboard)navigator.clipboard.writeText(msg).then(()=>alert('Đã copy mẫu tin nhắn nhắc nợ! Bạn dán sang Zalo gửi khách là xong.'));
+      else prompt('Copy tin nhắn bên dưới:',msg);
     }
-
-    const now = new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Ho_Chi_Minh",hour:"2-digit",minute:"2-digit",hour12:false}).format(new Date());
-    const open = now >= "07:30" && now < "21:00";
-    document.getElementById("openStatus").textContent = open ? "Đang mở cửa · đến 21:00" : "Đã đóng cửa · mở lại 7:30";
-    document.getElementById("statusDot").className = `fa-solid fa-circle mr-2 text-[8px] ${open?"text-emerald-400":"text-red-400"}`;
-    renderProducts(); renderCart();
+    function deleteDebt(id){if(confirm('Xóa hẳn khoản nợ này?')){debts=debts.filter(d=>d.id!==id);saveAll();renderDebts()}}
+    function getDebtStatus(d){
+      const remain=d.totalAmount-d.paidAmount;if(remain<=0)return{key:'paid',label:'Đã trả hết',cls:'paid'};if(!d.dueDate)return{key:'upcoming',label:'Chưa hẹn ngày',cls:'upcoming'};if(d.dueDate<todayStr)return{key:'overdue',label:'Quá hạn',cls:'overdue'};if(d.dueDate===todayStr)return{key:'today',label:'Hôm nay',cls:'today'};return{key:'upcoming',label:'Hẹn '+d.dueDate,cls:'upcoming'};
+    }
+    function renderDebts(){
+      let totalRemain=0,totalPaid=0,dueCount=0;debts.forEach(d=>{totalRemain+=Math.max(0,d.totalAmount-d.paidAmount);totalPaid+=d.paidAmount;const st=getDebtStatus(d);if(st.key==='overdue'||st.key==='today')dueCount++});
+      debtTotalRemain.textContent=formatVND(totalRemain);debtTotalPaid.textContent=formatVND(totalPaid);debtDueCount.textContent=dueCount;
+      const filter=debtFilter.value;const filtered=debts.filter(d=>{const st=getDebtStatus(d);if(filter==='unpaid')return st.key!=='paid';if(filter==='due')return st.key==='overdue'||st.key==='today';if(filter==='paid')return st.key==='paid';return true});
+      debtCount.textContent=filtered.length;
+      debtList.innerHTML=filtered.length?filtered.map(d=>{const remain=Math.max(0,d.totalAmount-d.paidAmount),st=getDebtStatus(d);return `<div class="debt-item"><div class="debt-top"><div class="tx-info"><div class="debt-name">${escapeHtml(d.name)} <span class="badge ${st.cls}">${escapeHtml(st.label)}</span></div><div class="tx-meta">${d.note?escapeHtml(d.note)+' · ':''}Ghi ngày: ${escapeHtml(d.createdAt)}${d.phone?' · SĐT: '+escapeHtml(d.phone):''}${d.paidAmount>0?'<br>Đã trả: <strong>'+formatVND(d.paidAmount)+'</strong> / Tổng gốc: '+formatVND(d.totalAmount):''}</div></div><div style="text-align:right"><div class="tx-amt ${remain>0?'out':'in'}">${remain>0?formatVND(remain):'0 ₫'}</div></div></div><div class="debt-actions">${remain>0?`<button class="btn-mini pay" onclick="recordPayment('${d.id}')">✓ Ghi trả nợ</button><button class="btn-mini zalo" onclick="copyRemind('${d.id}')">💬 Copy nhắc Zalo</button>`:''}${d.phone?`<a class="btn-mini call" href="tel:${escapeHtml(d.phone)}">📞 Gọi</a>`:''}<button class="btn-del" onclick="deleteDebt('${d.id}')">Xóa</button></div></div>`}).join(''):'<div class="empty">Không có khoản nợ nào trong mục này.</div>';
+    }
+    function exportData(){const payload={version:2,transactions,debts},blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`so-thu-chi-cong-no-${todayStr}.json`;a.click();URL.revokeObjectURL(a.href)}
+    function importData(e){const file=e.target.files[0];if(!file)return;const reader=new FileReader();reader.onload=ev=>{try{const data=JSON.parse(ev.target.result);if(Array.isArray(data))transactions=data;else if(data&&typeof data==='object'){if(Array.isArray(data.transactions))transactions=data.transactions;if(Array.isArray(data.debts))debts=data.debts}saveAll();switchBook(currentBook);alert('Đã nhập dữ liệu thành công!')}catch{alert('File JSON không hợp lệ!')}};reader.readAsText(file)}
+    updateCategoryOptions();renderCashflow();
   </script>
 </body>
 </html>
